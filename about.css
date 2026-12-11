@@ -1,0 +1,541 @@
+/* 
+about.css - Feuille de style spécifique à la page À propos
+Contient tous les styles pour la mise en forme de la page about.php
+*/
+
+/* Section About Principale */
+.section-about {
+    padding: 0; /* Supprime tout espacement interne pour un contrôle manuel précis */
+}
+
+/* Style global pour tous les paragraphes */
+p {
+    text-align: justify; /* Aligne le texte sur les deux marges pour un look professionnel */
+}
+
+/* 
+Hero Section - Bannière d'introduction principale 
+C'est la première section visible avec fond dégradé
+*/
+.about-hero {
+    background: var(--degrade-principal); /* Utilise le dégradé principal défini dans les variables CSS */
+    color: var(--blanc-creme); /* Texte en blanc crème pour contraste sur fond sombre */
+    padding: 6rem 0 4rem; /* Grand espacement: 6rem haut, 4rem bas pour respiration visuelle */
+    text-align: center; /* Centre tout le contenu horizontalement */
+    position: relative; /* Permet le positionnement absolu des enfants */
+    overflow: hidden; /* Cache tout contenu qui dépasse les limites */
+    border-radius: 7%; /* Arrondi doux des coins pour un effet moderne */
+}
+
+/* 
+Pseudo-élément pour ajouter un motif décoratif SVG en arrière-plan 
+Se positionne par-dessus le fond dégradé
+*/
+.about-hero::before {
+    content: ''; /* Nécessaire pour que le pseudo-élément s'affiche */
+    position: absolute; /* Se positionne par rapport à .about-hero */
+    top: 0; /* Commence depuis le haut */
+    left: 0; /* Commence depuis la gauche */
+    right: 0; /* S'étend jusqu'à la droite */
+    bottom: 0; /* S'étend jusqu'en bas */
+}
+
+/* Contenu principal de la hero section */
+.hero-content {
+    position: relative; /* S'assure que le contenu reste positionné normalement */
+    z-index: 2; /* Met le contenu au-dessus du pseudo-élément ::before */
+}
+
+/* Titre principal de la hero section */
+.about-hero .titre-hero {
+    font-size: 3.2rem; /* Très grande taille pour impact visuel immédiat */
+    margin-bottom: 1.5rem; /* Espace sous le titre */
+    color: var(--blanc-creme); /* Couleur de texte blanc */
+    font-weight: 700; /* Texte en gras pour plus de poids visuel */
+    line-height: 1.2; /* Hauteur de ligne réduite pour compacter le titre */
+}
+
+/* Partie span du titre avec effet dégradé */
+.about-hero .titre-hero span {
+    color: var(--orange-vif); /* Couleur de fallback pour navigateurs non supportants */
+    background: linear-gradient(45deg, var(--orange-vif), var(--rouge-corail)); /* Crée un dégradé diagonal */
+    -webkit-background-clip: text; /* Applique le dégradé uniquement au texte (Webkit) */
+    -webkit-text-fill-color: transparent; /* Rend le texte transparent pour voir le dégradé */
+    background-clip: text; /* Version standard pour navigateurs modernes */
+}
+
+/* Sous-titre de la hero section */
+.sous-titre-hero {
+    font-size: 1.4rem; /* Taille légèrement plus grande que le texte normal */
+    margin-bottom: 3rem; /* Grand espace sous le sous-titre */
+    opacity: 0.9; /* Légère transparence pour effet subtil */
+    max-width: 700px; /* Limite la largeur pour une meilleure lisibilité */
+    margin-left: auto; /* Centre le bloc */
+    margin-right: auto; /* Centre le bloc */
+    line-height: 1.6; /* Bon espacement entre les lignes */
+    text-align: center; /* Centre le texte */
+}
+
+/* Conteneur des statistiques */
+.hero-stats {
+    display: flex; /* Disposition flexible pour aligner côte à côte */
+    justify-content: center; /* Centre les statistiques horizontalement */
+    gap: 5rem; /* Grand espace entre chaque statistique */
+    margin-top: 3rem; /* Espace au-dessus des statistiques */
+}
+
+/* Carte individuelle pour chaque statistique */
+.hero-stat {
+    text-align: center; /* Centre le contenu de la statistique */
+    position: relative; /* Permet le positionnement du séparateur */
+}
+
+/* 
+Séparateur entre les statistiques 
+:not(:last-child) évite d'ajouter le séparateur au dernier élément
+*/
+.hero-stat:not(:last-child)::after {
+    content: ''; /* Nécessaire pour générer le pseudo-élément */
+    position: absolute; /* Positionnement par rapport à .hero-stat */
+    right: -2.5rem; /* Positionne à mi-chemin entre les statistiques */
+    top: 50%; /* Centre verticalement */
+    transform: translateY(-50%); /* Ajuste précisément le centrage */
+    width: 1px; /* Ligne fine de 1 pixel */
+    height: 50px; /* Hauteur de la ligne de séparation */
+    background: rgba(255, 255, 255, 0.3); /* Ligne blanche semi-transparente */
+}
+
+/* Chiffre de la statistique */
+.hero-stat .stat-number {
+    font-size: 2.8rem; /* Très gros chiffre pour impact */
+    font-weight: 800; /* Extra gras pour emphasis */
+    color: var(--orange-vif); /* Couleur d'accent orange */
+    margin-bottom: 0.5rem; /* Petit espace sous le chiffre */
+    line-height: 1; /* Supprime l'espacement de ligne */
+}
+
+/* Label descriptif de la statistique */
+.hero-stat .stat-label {
+    font-size: 1.1rem; /* Taille légèrement augmentée */
+    opacity: 0.9; /* Légère transparence */
+    font-weight: 500; /* Demi-gras pour importance moyenne */
+}
+
+/* Sections générales de contenu */
+.about-section {
+    padding: 5rem 1rem; /* Grand espacement interne pour respiration */
+    border-bottom: 1px solid var(--gris-doux); /* Ligne de séparation subtile entre sections */
+    background: #73ada647; /* Fond bleu-vert très léger et transparent */
+    border-radius: 7%; /* Arrondi significatif des coins */
+    margin-top: 0.85rem; /* Petit espacement au-dessus */
+}
+
+/* Supprime la bordure inférieure pour la dernière section */
+.about-section:last-child {
+    border-bottom: none; /* Évite une bordure inutile en bas */
+}
+
+/* En-tête de section avec titre et séparateur */
+.section-header {
+    text-align: center; /* Centre le contenu de l'en-tête */
+    margin-bottom: 4rem; /* Grand espace sous l'en-tête */
+}
+
+/* Titre des sections de contenu */
+.section-header h2 {
+    font-size: 2.8rem; /* Taille importante pour hiérarchie visuelle */
+    color: var(--bleu-marine); /* Couleur bleu marine pour professionnalisme */
+    margin-bottom: 1.5rem; /* Espace sous le titre */
+    font-weight: 700; /* Texte en gras */
+}
+
+/* Barre décorative sous les titres de section */
+.section-divider {
+    width: 100px; /* Largeur fixe pour contrôle */
+    height: 5px; /* Épaisseur visible */
+    background: var(--degrade-secondaire); /* Dégradé coloré pour effet moderne */
+    margin: 0 auto; /* Centre la barre horizontalement */
+    border-radius: 3px; /* Légers arrondis aux extrémités */
+}
+
+/* Section Histoire - Disposition en grille */
+.histoire-content {
+    display: grid; /* Utilise CSS Grid pour mise en page précise */
+    grid-template-columns: 1fr 1fr; /* Deux colonnes de largeur égale */
+    gap: 5rem; /* Grand espace entre les colonnes */
+    align-items: center; /* Aligne verticalement au centre */
+}
+
+/* Partie texte de l'histoire */
+.histoire-text {
+    font-size: 1.15rem; /* Taille de police légèrement augmentée */
+    line-height: 1.8; /* Grand interligne pour meilleure lisibilité */
+    color: var(--gris-texte); /* Couleur de texte gris pour contraste doux */
+}
+
+/* Espacement entre paragraphes */
+.histoire-text p {
+    margin-bottom: 1.8rem; /* Espacement généreux entre paragraphes */
+}
+
+/* Mise en évidence des termes importants */
+.histoire-text strong {
+    color: var(--bleu-marine); /* Couleur bleu marine pour emphasis */
+    font-weight: 700; /* Texte en gras */
+}
+
+/* Conteneur pour les cartes visuelles */
+.histoire-visuel {
+    display: flex; /* Disposition flexible */
+    flex-direction: column; /* Empile les cartes verticalement */
+    gap: 2rem; /* Espace entre les cartes */
+}
+
+/* Cartes pour les dates importantes */
+.visuel-card {
+    background: var(--blanc-creme); /* Fond blanc crème */
+    padding: 2.5rem 2rem; /* Espacement interne généreux */
+    border-radius: 20px; /* Coins très arrondis pour effet moderne */
+    text-align: center; /* Centre le contenu */
+    box-shadow: var(--ombre-legere); /* Ombre subtile pour profondeur */
+    border: 1px solid var(--gris-doux); /* Bordure très subtile */
+    transition: transform 0.4s ease, box-shadow 0.4s ease; /* Animation fluide au survol */
+    position: relative; /* Pour les pseudo-éléments */
+    overflow: hidden; /* Cache les débordements */
+}
+
+/* Effet de brillance qui traverse la carte au survol */
+.visuel-card::before {
+    content: ''; /* Nécessaire pour le pseudo-élément */
+    position: absolute; /* Se positionne sur toute la carte */
+    top: 0;
+    left: -100%; /* Commence complètement à gauche (invisible) */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.05), transparent);
+    /* Dégradé transparent pour effet de lumière */
+    transition: left 0.6s ease; /* Animation de déplacement */
+}
+
+/* Animation de la brillance au survol */
+.visuel-card:hover::before {
+    left: 100%; /* Déplace la brillance complètement à droite */
+}
+
+/* Effets au survol de la carte */
+.visuel-card:hover {
+    transform: translateY(-10px); /* Lève légèrement la carte */
+    box-shadow: var(--ombre-portee); /* Ombre plus prononcée pour effet de profondeur */
+}
+
+/* Année dans les cartes visuelles */
+.visuel-annee {
+    font-size: 2.2rem; /* Très gros chiffre pour emphasis */
+    font-weight: 800; /* Extra gras */
+    color: var(--bleu-accent); /* Couleur bleu d'accent */
+    margin-bottom: 0.8rem; /* Espace sous l'année */
+}
+
+/* Titre des événements dans les cartes */
+.visuel-titre {
+    font-size: 1.4rem; /* Taille importante */
+    font-weight: 700; /* Texte en gras */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+    margin-bottom: 0.8rem; /* Espace sous le titre */
+}
+
+/* Texte descriptif dans les cartes */
+.visuel-card p {
+    color: var(--gris-texte); /* Couleur grise pour contraste doux */
+    margin: 0; /* Supprime les marges par défaut */
+    line-height: 1.6; /* Bon espacement entre lignes */
+}
+
+/* Section Équipe avec fond spécial */
+.equipe-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    /* Dégradé très subtil de gris pour différencier la section */
+}
+
+/* Contenu de la section équipe */
+.equipe-content {
+    max-width: 900px; /* Limite la largeur pour une meilleure lisibilité */
+    margin: 0 auto; /* Centre le contenu */
+    text-align: center; /* Centre le texte */
+}
+
+/* Présentation de l'équipe */
+.equipe-presentation {
+    font-size: 1.2rem; /* Taille de police augmentée */
+    line-height: 1.8; /* Grand interligne */
+    color: var(--gris-texte); /* Couleur grise */
+    margin-bottom: 3rem; /* Espace sous la présentation */
+}
+
+/* Conteneur des qualités de l'équipe */
+.equipe-qualites {
+    display: flex; /* Disposition flexible */
+    justify-content: center; /* Centre les qualités */
+    gap: 3rem; /* Espace entre les qualités */
+    margin-top: 3rem; /* Espace au-dessus */
+    flex-wrap: wrap; /* Permet le retour à la ligne si nécessaire */
+}
+
+/* Carte individuelle pour chaque qualité */
+.qualite-item {
+    display: flex; /* Aligne icône et texte côte à côte */
+    align-items: center; /* Centre verticalement */
+    gap: 1rem; /* Espace entre icône et texte */
+    background: var(--blanc-creme); /* Fond blanc */
+    padding: 1.2rem 2rem; /* Espacement interne */
+    border-radius: 30px; /* Coins très arrondis pour forme capsule */
+    box-shadow: var(--ombre-legere); /* Ombre subtile */
+    transition: all 0.3s ease; /* Animation fluide pour tous les changements */
+}
+
+/* Effets au survol des qualités */
+.qualite-item:hover {
+    transform: translateY(-5px); /* Lève légèrement */
+    box-shadow: var(--ombre-portee); /* Ombre plus prononcée */
+}
+
+/* Style des icônes dans les qualités */
+.qualite-item i {
+    color: var(--orange-vif); /* Couleur orange pour les icônes */
+    font-size: 1.5rem; /* Taille d'icône visible */
+}
+
+/* Texte des qualités */
+.qualite-item span {
+    font-weight: 600; /* Texte semi-gras */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+    font-size: 1.1rem; /* Taille légèrement augmentée */
+}
+
+/* Grille des valeurs */
+.valeurs-grid {
+    display: grid; /* Utilise CSS Grid pour disposition précise */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* Crée autant de colonnes que possible avec minimum 300px */
+    gap: 2.5rem; /* Espace entre les cartes */
+}
+
+/* Cartes individuelles pour chaque valeur */
+.valeur-card {
+    background: var(--blanc-creme); /* Fond blanc */
+    padding: 3.5rem 2.5rem; /* Grand espacement interne */
+    border-radius: 20px; /* Coins arrondis */
+    text-align: center; /* Centre le contenu */
+    box-shadow: var(--ombre-legere); /* Ombre subtile */
+    transition: all 0.4s ease; /* Animation fluide */
+    border: 1px solid var(--gris-doux); /* Bordure très subtile */
+    position: relative; /* Pour les pseudo-éléments */
+    overflow: hidden; /* Cache les débordements */
+}
+
+/* Effet de brillance similaire aux autres cartes */
+.valeur-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.08), transparent);
+    transition: left 0.6s ease;
+}
+
+.valeur-card:hover::before {
+    left: 100%;
+}
+
+.valeur-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--ombre-portee);
+}
+
+/* Icônes des valeurs (émojis) */
+.valeur-icon {
+    font-size: 3.5rem; /* Très grande taille pour les émojis */
+    margin-bottom: 2rem; /* Espace sous l'icône */
+}
+
+/* Titres des valeurs */
+.valeur-card h3 {
+    color: var(--bleu-marine); /* Couleur bleu marine */
+    margin-bottom: 1.5rem; /* Espace sous le titre */
+    font-size: 1.6rem; /* Taille importante */
+    font-weight: 700; /* Texte en gras */
+}
+
+/* Description des valeurs */
+.valeur-card p {
+    color: var(--gris-texte); /* Couleur grise */
+    line-height: 1.7; /* Bon espacement entre lignes */
+    margin: 0; /* Supprime les marges par défaut */
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+
+/* Tablettes et mobiles (écran ≤ 768px) */
+@media (max-width: 768px) {
+    .section-about {
+        padding-top: 60px; /* Compense la hauteur du header fixe */
+    }
+
+    /* Adaptation de la hero section pour mobile */
+    .about-hero {
+        padding: 5rem 0 3rem; /* Réduction de l'espacement */
+        border-radius: 0; /* Supprime l'arrondi sur mobile */
+        background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+        /* Dégradé plus simple pour meilleures performances mobile */
+    }
+
+    /* Réduction de la taille du titre sur mobile */
+    .about-hero .titre-hero {
+        font-size: 2rem; /* Taille réduite pour mobile */
+    }
+
+    /* Adaptation du sous-titre */
+    .sous-titre-hero {
+        font-size: 1.1rem; /* Taille réduite */
+        margin-bottom: 2.5rem; /* Espacement réduit */
+    }
+
+    /* Réorganisation des statistiques en colonne */
+    .hero-stats {
+        flex-direction: column; /* Empile les statistiques */
+        gap: 2rem; /* Espace entre statistiques */
+    }
+
+    /* Supprime les séparateurs sur mobile */
+    .hero-stat:not(:last-child)::after {
+        display: none; /* Cache les lignes de séparation */
+    }
+
+    /* Ajustement des chiffres statistiques */
+    .hero-stat .stat-number {
+        font-size: 2.2rem; /* Taille réduite */
+    }
+
+    /* Adaptation des sections de contenu */
+    .about-section {
+        padding: 3.5rem 0; /* Espacement réduit */
+    }
+
+    /* Réduction des titres de section */
+    .section-header h2 {
+        font-size: 2rem; /* Taille réduite */
+    }
+
+    /* Ajustement de la barre décorative */
+    .section-divider {
+        width: 80px; /* Largeur réduite */
+    }
+
+    /* Adaptation de la grille histoire en une colonne */
+    .histoire-content {
+        grid-template-columns: 1fr; /* Une seule colonne */
+        gap: 3rem; /* Espacement réduit */
+    }
+
+    /* Adaptation des cartes visuelles pour mobile */
+    .histoire-visuel {
+        flex-direction: row; /* Aligne horizontalement */
+        overflow-x: auto; /* Permet le défilement horizontal */
+        padding-bottom: 1rem; /* Espace pour la barre de défilement */
+        gap: 1.5rem; /* Espacement réduit */
+        scroll-snap-type: x mandatory; /* Snap au défilement pour UX */
+    }
+
+    /* Adaptation des cartes individuelles */
+    .visuel-card {
+        min-width: 280px; /* Largeur minimale pour mobile */
+        padding: 2rem 1.5rem; /* Espacement réduit */
+        scroll-snap-align: start; /* Snap au début pour défilement */
+    }
+
+    /* Réduction de la taille des années */
+    .visuel-annee {
+        font-size: 1.8rem; /* Taille réduite */
+    }
+
+    /* Adaptation de la grille des valeurs */
+    .valeurs-grid {
+        grid-template-columns: 1fr; /* Une seule colonne */
+        gap: 2rem; /* Espacement réduit */
+    }
+
+    /* Adaptation des cartes de valeurs */
+    .valeur-card {
+        padding: 2.5rem 2rem; /* Espacement réduit */
+    }
+
+    /* Réduction des icônes de valeurs */
+    .valeur-icon {
+        font-size: 3rem; /* Taille réduite */
+    }
+
+    /* Adaptation des qualités de l'équipe */
+    .equipe-qualites {
+        flex-direction: column; /* Empile les qualités */
+        gap: 1.5rem; /* Espacement réduit */
+        align-items: center; /* Centre les éléments */
+    }
+
+    /* Adaptation des cartes de qualités */
+    .qualite-item {
+        width: 100%; /* Prend toute la largeur */
+        max-width: 280px; /* Mais limite la largeur maximale */
+        justify-content: center; /* Centre le contenu */
+    }
+}
+
+/* Petits mobiles (écran ≤ 480px) */
+@media (max-width: 480px) {
+    /* Réduction supplémentaire de l'espacement */
+    .about-hero {
+        padding: 4rem 0 2rem; /* Espacement encore réduit */
+    }
+
+    /* Titre encore plus petit */
+    .about-hero .titre-hero {
+        font-size: 1.7rem;
+    }
+
+    /* Sous-titre plus petit */
+    .sous-titre-hero {
+        font-size: 1rem;
+    }
+
+    /* Sections avec espacement réduit */
+    .about-section {
+        padding: 3rem 0;
+    }
+
+    /* Titres de section plus petits */
+    .section-header h2 {
+        font-size: 1.7rem;
+    }
+
+    /* Cartes visuelles plus compactes */
+    .visuel-card {
+        min-width: 250px; /* Largeur réduite */
+        padding: 1.8rem 1.2rem; /* Espacement réduit */
+    }
+
+    /* Cartes de valeurs plus compactes */
+    .valeur-card {
+        padding: 2rem 1.5rem;
+    }
+
+    /* Icônes réduites */
+    .valeur-icon {
+        font-size: 2.5rem;
+    }
+
+    /* Cartes de qualités plus compactes */
+    .qualite-item {
+        padding: 1rem 1.5rem;
+    }
+}

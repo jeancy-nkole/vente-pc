@@ -1,0 +1,605 @@
+/* 
+admin.css - Styles pour le panneau d'administration
+Contient les styles spécifiques à l'interface d'administration
+*/
+
+/* Variables CSS spécifiques à l'administration */
+:root {
+    --admin-primary: #284868ea; /* Bleu marine semi-transparent pour fonds */
+    --admin-secondary: #47b5ffd3; /* Bleu clair semi-transparent pour accents */
+    --admin-accent: #e67d22e5; /* Orange semi-transparent pour boutons/alertes */
+    --admin-light: #c3ebf5b0; /* Bleu très clair semi-transparent pour fonds */
+    --admin-dark: #2c3e50; /* Bleu marine foncé pour textes */
+    --admin-white: #b3faf68e; /* Blanc verdâtre très transparent */
+    --admin-gray: #95a5a6; /* Gris moyen pour textes secondaires */
+}
+
+/* Section principale d'administration */
+.section-admin {
+    padding: 2rem 0 4rem; /* Espacement vertical généreux */
+}
+
+/* En-tête de la section administration */
+.admin-header {
+    text-align: center; /* Centre le contenu */
+    margin-bottom: 2rem; /* Espace sous l'en-tête */
+}
+
+/* Grille des statistiques administratives */
+.admin-stats {
+    display: grid; /* Utilise CSS Grid pour disposition responsive */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Crée des colonnes qui s'adaptent avec minimum 200px */
+    gap: 1rem; /* Petit espace entre les cartes */
+    margin-bottom: 2rem; /* Espace sous les statistiques */
+}
+
+/* Cartes individuelles de statistiques */
+.stat-card-admin {
+    background: var(--degrade-principal); /* Utilise le dégradé principal du site */
+    color: var(--blanc-creme); /* Texte blanc pour contraste */
+    padding: 1.5rem; /* Espacement interne */
+    border-radius: 10px; /* Coins légèrement arrondis */
+    display: flex; /* Aligne icône et contenu côte à côte */
+    align-items: center; /* Centre verticalement */
+    gap: 1rem; /* Espace entre icône et texte */
+    box-shadow: var(--ombre-legere); /* Ombre subtile */
+}
+
+/* Icônes des statistiques */
+.stat-icon {
+    font-size: 2rem; /* Taille importante pour visibilité */
+}
+
+/* Chiffres des statistiques */
+.stat-number {
+    font-size: 1.8rem; /* Gros chiffre pour emphasis */
+    font-weight: 700; /* Texte en gras */
+    line-height: 1; /* Supprime l'espacement de ligne */
+}
+
+/* Labels des statistiques */
+.stat-label {
+    font-size: 0.9rem; /* Texte plus petit */
+    opacity: 0.9; /* Légère transparence */
+}
+
+/* Sections de contenu administratif */
+.section-admin-cartes {
+    background-color: var(--blanc-creme); /* Fond blanc */
+    border-radius: 15px; /* Coins arrondis */
+    padding: 2rem; /* Espacement interne */
+    margin-bottom: 2rem; /* Espace entre sections */
+    box-shadow: var(--ombre-legere); /* Ombre subtile */
+    border: 1px solid var(--gris-doux); /* Bordure très légère */
+}
+
+/* En-tête des sections avec titre et badge */
+.section-header {
+    display: flex; /* Aligne titre et badge côte à côte */
+    justify-content: space-between; /* Titre à gauche, badge à droite */
+    align-items: center; /* Centre verticalement */
+    margin-bottom: 1.5rem; /* Espace sous l'en-tête */
+    padding-bottom: 1rem; /* Espace sous la bordure */
+    border-bottom: 2px solid var(--bleu-accent); /* Ligne colorée de séparation */
+}
+
+/* Titre des sections administratives */
+.titre-section-admin {
+    color: var(--bleu-marine); /* Couleur bleu marine */
+    margin: 0; /* Supprime les marges par défaut */
+}
+
+/* Badge de comptage (nombre d'éléments) */
+.badge-count {
+    background-color: var(--orange-vif); /* Fond orange vif */
+    color: var(--blanc-creme); /* Texte blanc */
+    padding: 0.25rem 0.75rem; /* Petit espacement interne */
+    border-radius: 20px; /* Forme capsule arrondie */
+    font-size: 0.9rem; /* Taille réduite */
+    font-weight: 600; /* Texte semi-gras */
+}
+
+/* Conteneur pour les tableaux avec défilement horizontal */
+.table-container {
+    overflow-x: auto; /* Permet le défilement horizontal si nécessaire */
+}
+
+/* Tableau des commandes */
+.table-commandes {
+    width: 100%; /* Prend toute la largeur disponible */
+    border-collapse: collapse; /* Fusionne les bordures des cellules */
+    background-color: var(--blanc-creme); /* Fond blanc */
+}
+
+/* En-têtes du tableau */
+.table-commandes th {
+    background-color: var(--bleu-marine); /* Fond bleu marine */
+    color: var(--blanc-creme); /* Texte blanc */
+    padding: 1rem; /* Espacement interne */
+    text-align: left; /* Alignement à gauche */
+    font-weight: 600; /* Texte semi-gras */
+}
+
+/* Cellules du tableau */
+.table-commandes td {
+    padding: 1rem; /* Espacement interne */
+    border-bottom: 1px solid var(--gris-doux); /* Ligne de séparation */
+}
+
+/* Effet de survol sur les lignes */
+.table-commandes tr:hover {
+    background-color: var(--gris-doux); /* Fond gris au survol */
+}
+
+/* Conteneur des boutons d'action */
+.actions-boutons {
+    display: flex; /* Aligne les boutons côte à côte */
+    gap: 0.5rem; /* Petit espace entre boutons */
+}
+
+/* Styles de base pour les boutons */
+.btn-info, .btn-danger {
+    padding: 0.5rem; /* Espacement interne */
+    border: none; /* Supprime la bordure par défaut */
+    border-radius: 5px; /* Coins légèrement arrondis */
+    cursor: pointer; /* Curseur pointer au survol */
+    text-decoration: none; /* Supprime le soulignement des liens */
+    display: inline-flex; /* Flex pour centrage facile */
+    align-items: center; /* Centre verticalement */
+    justify-content: center; /* Centre horizontalement */
+    width: 35px; /* Largeur fixe pour forme carrée */
+    height: 35px; /* Hauteur fixe pour forme carrée */
+}
+
+/* Bouton information (bleu) */
+.btn-info {
+    background-color: var(--bleu-accent); /* Fond bleu */
+    color: var(--blanc-creme); /* Texte blanc */
+}
+
+/* Bouton danger (rouge) */
+.btn-danger {
+    background-color: var(--rouge-corail); /* Fond rouge */
+    color: var(--blanc-creme); /* Texte blanc */
+}
+
+/* Effet de survol pour tous les boutons */
+.btn-info:hover, .btn-danger:hover {
+    opacity: 0.8; /* Légère transparence au survol */
+}
+
+/* Style pour les états vides (pas de données) */
+.aucune-donnee {
+    text-align: center; /* Centre le contenu */
+    padding: 3rem; /* Grand espacement interne */
+    color: var(--gris-texte); /* Couleur grise */
+}
+
+/* Icône pour état vide */
+.aucune-icon {
+    font-size: 4rem; /* Très grande icône */
+    margin-bottom: 1rem; /* Espace sous l'icône */
+    opacity: 0.5; /* Semi-transparent */
+}
+
+/* Section d'ajout d'administrateur - DESIGN AMÉLIORÉ */
+.formulaire-ajout-admin {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); /* Dégradé de gris très subtil */
+    padding: 2.5rem; /* Espacement interne généreux */
+    border-radius: 20px; /* Coins arrondis */
+    margin-bottom: 3rem; /* Espace sous le formulaire */
+    border: 1px solid var(--admin-light); /* Bordure très légère */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Ombre douce */
+    position: relative; /* Pour les pseudo-éléments */
+    overflow: hidden; /* Cache les débordements */
+}
+
+/* Barre colorée en haut du formulaire */
+.formulaire-ajout-admin::before {
+    content: ''; /* Nécessaire pour le pseudo-élément */
+    position: absolute; /* Se positionne en haut du formulaire */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px; /* Très fine barre */
+    background: linear-gradient(135deg, var(--admin-secondary), var(--admin-accent));
+    /* Dégradé bleu à orange */
+}
+
+/* Titre du formulaire */
+.formulaire-ajout-admin h3 {
+    margin-top: 0; /* Supprime la marge supérieure */
+    margin-bottom: 2rem; /* Espace sous le titre */
+    color: var(--admin-primary); /* Couleur primaire admin */
+    font-size: 1.5rem; /* Taille importante */
+    font-weight: 600; /* Texte semi-gras */
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    gap: 0.75rem; /* Espace entre icône et texte */
+}
+
+/* Icône avant le titre */
+.formulaire-ajout-admin h3::before {
+    content: '👥'; /* Émoji personnes */
+    font-size: 1.3rem; /* Taille de l'émoji */
+}
+
+/* Grille pour les champs du formulaire */
+.form-grid {
+    display: grid; /* Utilise CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Colonnes responsive avec minimum 250px */
+    gap: 1.5rem; /* Espace entre les champs */
+    align-items: start; /* Aligne en haut pour textarea */
+}
+
+/* Groupe de formulaire individuel */
+.groupe-formulaire {
+    margin-bottom: 0; /* Supprime la marge basse par défaut */
+}
+
+/* Labels des champs de formulaire */
+.label-formulaire {
+    display: block; /* Prend toute la largeur */
+    margin-bottom: 0.75rem; /* Espace sous le label */
+    font-weight: 600; /* Texte semi-gras */
+    color: var(--admin-primary); /* Couleur primaire admin */
+    font-size: 0.95rem; /* Taille légèrement réduite */
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    gap: 0.5rem; /* Espace entre icône et texte */
+}
+
+/* Icônes spécifiques pour chaque label */
+.label-formulaire::before {
+    font-size: 0.9rem; /* Taille réduite pour les icônes */
+}
+
+/* Icônes spécifiques par type de champ */
+.label-formulaire[for="nouveau_nom_utilisateur"]::before { content: '👤'; } /* Personne */
+.label-formulaire[for="nouveau_mot_de_passe"]::before { content: '🔒'; } /* Cadenas */
+.label-formulaire[for="nouvel_email"]::before { content: '📧'; } /* Email */
+
+/* Champs de saisie */
+.input-formulaire {
+    width: 100%; /* Prend toute la largeur disponible */
+    padding: 1rem 1.2rem; /* Espacement interne confortable */
+    border: 2px solid var(--admin-light); /* Bordure légère */
+    border-radius: 12px; /* Coins arrondis */
+    font-size: 1rem; /* Taille de police normale */
+    transition: all 0.3s ease; /* Animation fluide */
+    background-color: var(--admin-white); /* Fond blanc semi-transparent */
+    font-family: inherit; /* Hérite de la police du parent */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Ombre très subtile */
+}
+
+/* Effet de focus sur les champs */
+.input-formulaire:focus {
+    border-color: var(--admin-secondary); /* Bordure bleue au focus */
+    outline: none; /* Supprime le contour par défaut */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1); /* Ombre bleue subtile */
+    transform: translateY(-2px); /* Lève légèrement le champ */
+}
+
+/* Styles de base pour les boutons */
+.bouton {
+    display: inline-flex; /* Flex pour alignement facile */
+    align-items: center; /* Centre verticalement */
+    gap: 0.75rem; /* Espace entre icône et texte */
+    padding: 1rem 2rem; /* Espacement interne généreux */
+    border-radius: 12px; /* Coins arrondis */
+    text-decoration: none; /* Supprime le soulignement */
+    font-weight: 600; /* Texte semi-gras */
+    transition: all 0.3s ease; /* Animation fluide */
+    border: none; /* Supprime la bordure par défaut */
+    cursor: pointer; /* Curseur pointer */
+    font-size: 1rem; /* Taille normale */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Ombre */
+}
+
+/* Bouton primaire */
+.bouton-primaire {
+    background: linear-gradient(135deg, var(--admin-secondary), var(--admin-accent));
+    /* Dégradé bleu à orange */
+    color: var(--admin-white); /* Texte blanc */
+}
+
+/* Effet de survol bouton primaire */
+.bouton-primaire:hover {
+    transform: translateY(-3px); /* Lève le bouton */
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3); /* Ombre plus prononcée */
+}
+
+/* Section liste des administrateurs */
+.liste-administrateurs h3 {
+    color: var(--bleu-marine); /* Couleur bleu marine */
+    margin-bottom: 1.5rem; /* Espace sous le titre */
+}
+
+/* Grille des administrateurs */
+.grille-administrateurs {
+    display: grid; /* Utilise CSS Grid */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    /* Colonnes responsive avec minimum 280px */
+    gap: 1.5rem; /* Espace entre les cartes */
+}
+
+/* Cartes individuelles d'administrateur */
+.carte-admin {
+    background-color: var(--gris-doux); /* Fond gris léger */
+    border-radius: 10px; /* Coins arrondis */
+    padding: 1.5rem; /* Espacement interne */
+    border: 1px solid var(--gris-moyen); /* Bordure grise */
+}
+
+/* En-tête de la carte admin */
+.admin-header {
+    display: flex; /* Aligne nom et badge */
+    justify-content: space-between; /* Nom à gauche, badge à droite */
+    align-items: center; /* Centre verticalement */
+    margin-bottom: 1rem; /* Espace sous l'en-tête */
+}
+
+/* Nom de l'administrateur */
+.nom-admin {
+    margin: 0; /* Supprime les marges */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+}
+
+/* Badge "Vous" pour l'admin connecté */
+.badge-vous {
+    background-color: var(--vert-emeraude); /* Fond vert */
+    color: var(--blanc-creme); /* Texte blanc */
+    padding: 0.25rem 0.5rem; /* Petit espacement */
+    border-radius: 12px; /* Coins arrondis */
+    font-size: 0.8rem; /* Taille réduite */
+    font-weight: 600; /* Texte semi-gras */
+}
+
+/* Informations de l'administrateur */
+.admin-info p {
+    margin: 0.5rem 0; /* Petit espace entre les infos */
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    gap: 0.5rem; /* Espace entre icône et texte */
+}
+
+/* Actions disponibles pour l'admin */
+.admin-actions {
+    margin-top: 1rem; /* Espace au-dessus des actions */
+    text-align: center; /* Centre les boutons */
+}
+
+/* Modal (fenêtre modale) */
+.modal {
+    display: none; /* Caché par défaut */
+    position: fixed; /* Reste en place au défilement */
+    z-index: 1000; /* Au-dessus de tout */
+    left: 0;
+    top: 0;
+    width: 100%; /* Prend toute la largeur */
+    height: 100%; /* Prend toute la hauteur */
+    background-color: rgba(0,0,0,0.5); /* Fond semi-transparent */
+}
+
+/* Contenu du modal */
+.modal-contenu {
+    background-color: var(--blanc-creme); /* Fond blanc */
+    margin: 5% auto; /* Centre verticalement avec marge */
+    padding: 0; /* Pas de padding, géré par les enfants */
+    border-radius: 15px; /* Coins arrondis */
+    width: 90%; /* Largeur relative */
+    max-width: 600px; /* Largeur maximale */
+    box-shadow: var(--ombre-portee); /* Ombre prononcée */
+}
+
+/* En-tête du modal */
+.modal-header {
+    background-color: var(--bleu-marine); /* Fond bleu marine */
+    color: var(--blanc-creme); /* Texte blanc */
+    padding: 1.5rem; /* Espacement interne */
+    border-radius: 15px 15px 0 0; /* Arrondis seulement en haut */
+    display: flex; /* Aligne titre et bouton fermer */
+    justify-content: space-between; /* Titre à gauche, fermer à droite */
+    align-items: center; /* Centre verticalement */
+}
+
+/* Titre du modal */
+.modal-header h3 {
+    margin: 0; /* Supprime les marges */
+}
+
+/* Bouton de fermeture du modal */
+.modal-fermer {
+    font-size: 1.5rem; /* Taille importante */
+    cursor: pointer; /* Curseur pointer */
+}
+
+/* Corps du modal */
+.modal-body {
+    padding: 1.5rem; /* Espacement interne */
+}
+
+/* Grille pour les détails dans le modal */
+.details-grid {
+    display: grid; /* Utilise CSS Grid */
+    grid-template-columns: 1fr 1fr; /* Deux colonnes égales */
+    gap: 1rem; /* Espace entre les éléments */
+}
+
+/* Élément individuel de détail */
+.detail-item {
+    display: flex; /* Disposition flexible */
+    flex-direction: column; /* Empile label et valeur */
+}
+
+/* Élément qui prend toute la largeur */
+.detail-item.full-width {
+    grid-column: 1 / -1; /* S'étend sur les deux colonnes */
+}
+
+/* Labels dans les détails */
+.detail-item label {
+    font-weight: 600; /* Texte semi-gras */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+    margin-bottom: 0.25rem; /* Petit espace sous le label */
+    font-size: 0.9rem; /* Taille réduite */
+}
+
+/* Valeurs dans les détails */
+.detail-item span {
+    background-color: var(--gris-doux); /* Fond gris léger */
+    padding: 0.5rem; /* Petit espacement interne */
+    border-radius: 5px; /* Coins légèrement arrondis */
+    border: 1px solid var(--gris-moyen); /* Bordure grise */
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+
+/* Tablettes et mobiles (écran ≤ 768px) */
+@media (max-width: 768px) {
+    .section-admin {
+        padding: 1rem 0 2rem; /* Espacement réduit */
+    }
+    
+    /* Statistiques en une seule colonne */
+    .admin-stats {
+        grid-template-columns: 1fr; /* Une seule colonne */
+        gap: 0.8rem; /* Espacement réduit */
+    }
+    
+    /* Adaptation des cartes de stats */
+    .stat-card-admin {
+        padding: 1.2rem; /* Espacement réduit */
+        flex-direction: column; /* Empile icône et texte */
+        text-align: center; /* Centre le contenu */
+        gap: 0.8rem; /* Espacement réduit */
+    }
+    
+    /* Adaptation des sections */
+    .section-admin-cartes {
+        padding: 1.5rem; /* Espacement réduit */
+        margin-bottom: 1.5rem; /* Espacement réduit */
+        border-radius: 12px; /* Arrondi réduit */
+    }
+    
+    /* Adaptation des en-têtes de section */
+    .section-header {
+        flex-direction: column; /* Empile titre et badge */
+        gap: 1rem; /* Espace entre éléments */
+        text-align: center; /* Centre le texte */
+    }
+    
+    /* Réduction de la taille de police des tableaux */
+    .table-commandes {
+        font-size: 0.85rem; /* Taille réduite */
+    }
+    
+    /* Réduction de l'espacement des cellules */
+    .table-commandes th,
+    .table-commandes td {
+        padding: 0.6rem; /* Espacement réduit */
+    }
+    
+    /* Formulaire en une seule colonne */
+    .form-grid {
+        grid-template-columns: 1fr; /* Une seule colonne */
+        gap: 0.8rem; /* Espacement réduit */
+    }
+    
+    /* Grille admin en une colonne */
+    .grille-administrateurs {
+        grid-template-columns: 1fr; /* Une seule colonne */
+        gap: 1rem; /* Espacement réduit */
+    }
+    
+    /* Détails en une colonne */
+    .details-grid {
+        grid-template-columns: 1fr; /* Une seule colonne */
+        gap: 0.8rem; /* Espacement réduit */
+    }
+    
+    /* Adaptation du modal */
+    .modal-contenu {
+        margin: 10% auto; /* Marge supérieure augmentée */
+        width: 95%; /* Largeur presque totale */
+    }
+    
+    /* Réduction de l'espacement du modal */
+    .modal-header {
+        padding: 1.2rem; /* Espacement réduit */
+    }
+    
+    .modal-body {
+        padding: 1.2rem; /* Espacement réduit */
+    }
+
+    /* Adaptation du formulaire d'ajout */
+    .formulaire-ajout-admin {
+        padding: 1.5rem; /* Espacement réduit */
+    }
+    
+    /* Boutons pleine largeur sur mobile */
+    .bouton {
+        width: 100%; /* Prend toute la largeur */
+        justify-content: center; /* Centre le contenu */
+    }
+}
+
+/* Petits mobiles (écran ≤ 480px) */
+@media (max-width: 480px) {
+    /* Sections plus compactes */
+    .section-admin-cartes {
+        padding: 1rem; /* Espacement minimal */
+        border-radius: 10px; /* Arrondi réduit */
+    }
+    
+    /* Texte de tableau encore plus petit */
+    .table-commandes {
+        font-size: 0.8rem; /* Taille minimale */
+    }
+    
+    /* Cellules très compactes */
+    .table-commandes th,
+    .table-commandes td {
+        padding: 0.4rem; /* Espacement minimal */
+    }
+    
+    /* Boutons d'action empilés */
+    .actions-boutons {
+        flex-direction: column; /* Empile les boutons */
+        gap: 0.3rem; /* Espacement très réduit */
+    }
+    
+    /* Boutons plus petits */
+    .btn-info, .btn-danger {
+        width: 30px; /* Largeur réduite */
+        height: 30px; /* Hauteur réduite */
+    }
+    
+    /* Formulaire très compact */
+    .formulaire-ajout-admin {
+        padding: 1rem; /* Espacement minimal */
+    }
+    
+    /* Cartes admin compactes */
+    .carte-admin {
+        padding: 1rem; /* Espacement réduit */
+    }
+
+    /* Adaptation spécifique pour très petits écrans */
+    .actions-boutons {
+        flex-direction: column; /* Empile les boutons */
+        gap: 0.3rem; /* Espacement minimal */
+    }
+    
+    .btn-info, .btn-danger {
+        width: 35px; /* Taille légèrement augmentée pour tactile */
+        height: 35px; /* Taille légèrement augmentée pour tactile */
+    }
+    
+    .formulaire-ajout-admin {
+        padding: 1rem; /* Espacement minimal */
+    }
+}

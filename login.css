@@ -1,0 +1,262 @@
+/* 
+login.css - Styles spécifiques à la page de connexion
+Contient tous les styles pour la mise en forme de la page de login
+*/
+
+/* Section principale de connexion */
+.section-connexion {
+    display: flex; /* Utilise flexbox pour centrage facile */
+    justify-content: center; /* Centre horizontalement */
+    align-items: center; /* Centre verticalement */
+    min-height: 80vh; /* Hauteur minimale de 80% de la hauteur de vue */
+    padding: 2rem 0; /* Espacement vertical */
+    background: linear-gradient(135deg, var(--bleu-marine) 0%, var(--bleu-accent) 100%);
+    /* Dégradé bleu pour l'arrière-plan */
+}
+    
+/* Conteneur du formulaire de connexion */
+.conteneur-connexion {
+    background-color: var(--blanc-creme); /* Fond blanc crème */
+    border-radius: 20px; /* Coins très arrondis */
+    box-shadow: var(--ombre-portee); /* Ombre prononcée pour effet de profondeur */
+    padding: 3rem; /* Espacement interne généreux */
+    width: 100%; /* Prend toute la largeur disponible */
+    max-width: 450px; /* Largeur maximale du formulaire */
+    margin: 1rem; /* Marge de sécurité */
+}
+    
+/* En-tête de la section connexion */
+.connexion-header {
+    text-align: center; /* Centre le contenu */
+    margin-bottom: 2rem; /* Espace sous l'en-tête */
+}
+    
+/* Logo personnalisé pour la connexion */
+.logo-connexion {
+    position: relative; /* Pour positionnement des enfants */
+    width: 60px; /* Largeur fixe */
+    height: 60px; /* Hauteur fixe */
+    margin: 0 auto 1rem; /* Centre et ajoute un espace en bas */
+}
+    
+/* Carré du logo */
+.logo-connexion .logo-square {
+    width: 40px; /* Largeur du carré */
+    height: 40px; /* Hauteur du carré */
+    background: var(--degrade-principal); /* Dégradé principal */
+    border-radius: 10px; /* Coins arrondis */
+    position: absolute; /* Positionnement absolu dans le conteneur */
+    top: 0; /* En haut */
+    left: 10px; /* Décalé à gauche */
+}
+    
+/* Cercle du logo */
+.logo-connexion .logo-circle {
+    width: 30px; /* Diamètre du cercle */
+    height: 30px; /* Diamètre du cercle */
+    background: var(--degrade-secondaire); /* Dégradé secondaire */
+    border-radius: 50%; /* Forme circulaire parfaite */
+    position: absolute; /* Positionnement absolu dans le conteneur */
+    bottom: 0; /* En bas */
+    right: 10px; /* Décalé à droite */
+}
+    
+/* Titre de connexion */
+.titre-connexion {
+    text-align: center; /* Centre le texte */
+    font-size: 2rem; /* Taille importante */
+    margin-bottom: 0.5rem; /* Petit espace sous le titre */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+}
+    
+/* Sous-titre de connexion */
+.sous-titre-connexion {
+    text-align: center; /* Centre le texte */
+    color: var(--gris-texte); /* Couleur grise */
+    margin-bottom: 2rem; /* Espace sous le sous-titre */
+}
+    
+/* Formulaire de connexion */
+.formulaire-connexion {
+    margin-bottom: 2rem; /* Espace sous le formulaire */
+}
+    
+/* Groupe de formulaire individuel */
+.groupe-formulaire {
+    margin-bottom: 1.5rem; /* Espace entre les groupes */
+}
+    
+/* Labels des champs */
+.label-formulaire {
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    gap: 0.5rem; /* Espace entre icône et texte */
+    margin-bottom: 0.5rem; /* Espace sous le label */
+    font-weight: 600; /* Texte semi-gras */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+}
+    
+/* Champs de saisie */
+.input-formulaire {
+    width: 100%; /* Prend toute la largeur disponible */
+    padding: 0.75rem 1rem; /* Espacement interne confortable */
+    border: 2px solid var(--gris-doux); /* Bordure grise légère */
+    border-radius: 10px; /* Coins arrondis */
+    font-size: 1rem; /* Taille de police normale */
+    transition: all 0.3s ease; /* Animation fluide */
+}
+    
+/* Effet de focus sur les champs de formulaire */
+.input-formulaire:focus {
+    border-color: var(--bleu-accent); /* Bordure bleue au focus */
+    outline: none; /* Supprime le contour par défaut */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1); /* Ombre bleue subtile */
+}
+    
+/* Bouton large (pleine largeur) */
+.bouton.large {
+    width: 100%; /* Prend toute la largeur du conteneur */
+    padding: 0.75rem; /* Espacement vertical augmenté */
+    font-size: 1.1rem; /* Taille de police légèrement augmentée */
+}
+    
+/* Section d'information (identifiants par défaut) */
+.info-connexion {
+    background-color: var(--gris-doux); /* Fond gris léger */
+    padding: 1.5rem; /* Espacement interne */
+    border-radius: 10px; /* Coins arrondis */
+    border-left: 4px solid var(--orange-vif); /* Bordure colorée à gauche */
+}
+    
+/* Titre de la section d'information */
+.info-connexion h4 {
+    margin-top: 0; /* Supprime la marge supérieure par défaut */
+    margin-bottom: 1rem; /* Espace sous le titre */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+}
+    
+/* Conteneur des identifiants */
+.identifiants p {
+    margin: 0.5rem 0; /* Espace vertical entre les identifiants */
+    display: flex; /* Aligne label et valeur */
+    justify-content: space-between; /* Label à gauche, valeur à droite */
+}
+    
+/* ===== RESPONSIVE MOBILE ===== */
+
+/* Tablettes et mobiles (écran ≤ 768px) */
+@media (max-width: 768px) {
+    .section-connexion {
+        min-height: calc(100vh - 60px); /* Hauteur totale moins la hauteur du header */
+        padding: 5rem 0 2rem; /* Espacement compensé pour header fixe */
+        margin-top: 60px; /* Compense la hauteur du header fixe */
+        background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+        /* Dégradé plus simple pour meilleures performances mobile */
+    }
+
+    /* Adaptation du conteneur pour mobile */
+    .conteneur-connexion {
+        margin: 1rem 0.5rem; /* Petites marges latérales */
+        padding: 2rem 1.5rem; /* Espacement interne réduit */
+        border-radius: 15px; /* Arrondi réduit */
+        max-width: none; /* Supprime la largeur maximale fixe */
+    }
+
+    /* Adaptation du titre */
+    .titre-connexion {
+        font-size: 1.6rem; /* Taille réduite */
+    }
+
+    /* Adaptation du sous-titre */
+    .sous-titre-connexion {
+        font-size: 0.95rem; /* Taille réduite */
+    }
+
+    /* Adaptation du logo */
+    .logo-connexion {
+        width: 50px; /* Taille réduite */
+        height: 50px; /* Taille réduite */
+    }
+
+    .logo-connexion .logo-square {
+        width: 35px; /* Taille réduite */
+        height: 35px; /* Taille réduite */
+    }
+
+    .logo-connexion .logo-circle {
+        width: 25px; /* Taille réduite */
+        height: 25px; /* Taille réduite */
+    }
+
+    /* Adaptation des groupes de formulaire */
+    .groupe-formulaire {
+        margin-bottom: 1.2rem; /* Espacement réduit */
+    }
+
+    /* Adaptation des champs de saisie */
+    .input-formulaire {
+        padding: 0.8rem; /* Espacement réduit */
+        font-size: 0.9rem; /* Taille de police réduite */
+    }
+
+    /* Adaptation du bouton */
+    .bouton.large {
+        padding: 0.8rem; /* Espacement réduit */
+        font-size: 1rem; /* Taille de police normale */
+    }
+
+    /* Adaptation de la section d'information */
+    .info-connexion {
+        padding: 1.2rem; /* Espacement réduit */
+    }
+
+    .info-connexion h4 {
+        font-size: 1rem; /* Taille réduite */
+    }
+
+    /* Adaptation des identifiants */
+    .identifiants p {
+        flex-direction: column; /* Empile label et valeur */
+        text-align: center; /* Centre le texte */
+        gap: 0.2rem; /* Petit espace entre label et valeur */
+    }
+}
+
+/* Petits mobiles (écran ≤ 480px) */
+@media (max-width: 480px) {
+    .section-connexion {
+        padding: 4rem 0 1rem; /* Espacement encore réduit */
+    }
+
+    /* Conteneur très compact */
+    .conteneur-connexion {
+        padding: 1.5rem 1rem; /* Espacement minimal */
+        margin: 0.5rem; /* Marges très réduites */
+    }
+
+    /* Titre très réduit */
+    .titre-connexion {
+        font-size: 1.4rem;
+    }
+
+    /* Sous-titre réduit */
+    .sous-titre-connexion {
+        font-size: 0.9rem;
+    }
+
+    /* Logo plus petit */
+    .logo-connexion {
+        width: 45px;
+        height: 45px;
+    }
+
+    /* Champs plus compacts */
+    .input-formulaire {
+        padding: 0.7rem; /* Espacement minimal */
+    }
+
+    /* Section info compacte */
+    .info-connexion {
+        padding: 1rem; /* Espacement minimal */
+    }
+}

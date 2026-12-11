@@ -1,0 +1,768 @@
+/* 
+style.css - Feuille de style principale pour le site RomPaK-PC
+Contient les styles globaux, les variables CSS et les composants réutilisables
+*/
+
+/* Variables CSS pour une gestion centralisée des couleurs et styles */
+:root {
+    /* Palette de couleurs principale */
+    --bleu-marine: #42502c; /* Bleu marine foncé pour textes et fonds */
+    --bleu-roi: #27752b; /* Bleu roi légèrement plus clair */
+    --bleu-accent: #3498db; /* Bleu vif pour les accents et liens */
+    --vert-emeraude: #27aea7; /* Vert pour les succès et validations */
+    --rouge-corail: #e74c3c; /* Rouge pour les erreurs et alertes */
+    --orange-vif: #e67e22; /* Orange pour les boutons et calls-to-action */
+    --violet-rich: #9b59b6; /* Violet pour les éléments spéciaux */
+    --blanc-creme: #f8f9fa; /* Blanc crème pour les fonds */
+    --gris-doux: #ecf0f1; /* Gris très clair pour les bordures */
+    --gris-moyen: #bdc3c7; /* Gris moyen pour textes secondaires */
+    --gris-texte: #7f8c8d; /* Gris pour textes moins importants */
+    --noir-soft: #2c3e50; /* Noir doux (identique à bleu-marine) */
+    
+    /* Dégradés prédéfinis */
+    --degrade-principal: linear-gradient(135deg, #2c502e 0%, #4ec935ea 100%);
+    --degrade-secondaire: linear-gradient(135deg, #e74d3cec 0%, #e67d22f5 100%);
+    --degrade-header: linear-gradient(135deg, #372c50ec 0%, #4a7a40 50%, #45640aef 100%);
+    --degrade-footer: linear-gradient(135deg, #354626d3 0%, #044e2cc2 100%);
+    
+    /* Système d'ombres */
+    --ombre-legere: 0 4px 15px rgba(8, 6, 12, 0.226); /* Ombre subtile pour cartes */
+    --ombre-portee: 0 10px 30px rgba(24, 29, 0, 0.15); /* Ombre prononcée pour effets */
+    --ombre-text: 0 2px 4px rgba(0, 54, 23, 0.1); /* Ombre pour textes */
+}
+
+/* Reset CSS pour une base cohérente across browsers */
+* {
+    margin: 0; /* Supprime les marges par défaut */
+    padding: 0; /* Supprime les paddings par défaut */
+    box-sizing: border-box; /* Inclut padding et border dans width/height */
+}
+
+/* Styles de base du body */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    /* Stack de polices de secours pour compatibilité */
+    color: var(--noir-soft); /* Couleur de texte principale */
+    line-height: 1.6; /* Hauteur de ligne confortable */
+    background-color: var(--blanc-creme); /* Fond de page */
+    /* Arrière-plan avec motifs subtils */
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(52, 152, 219, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(231, 76, 60, 0.05) 0%, transparent 20%);
+    min-height: 100vh; /* Prend au moins toute la hauteur de l'écran */
+}
+
+/* Conteneur principal de la page */
+.page {
+    width: 100%; /* Prend toute la largeur */
+    max-width: 1200px; /* Largeur maximale pour grands écrans */
+    margin: 0 auto; /* Centre le conteneur */
+    position: relative; /* Pour le positionnement des enfants */
+}
+
+/* Header avec motifs animés */
+.header {
+    background: var(--degrade-header); /* Dégradé complexe pour header */
+    box-shadow: var(--ombre-portee); /* Ombre prononcée */
+    border-bottom-left-radius: 13%; /* Arrondi gauche (propriété non standard) */
+    border-top-left-radius: 9%; /* Arrondi gauche (propriété non standard) */
+    border-bottom-right-radius: 13%; /* Arrondi droit (propriété non standard) */
+    border-top-right-radius: 9%; /* Arrondi droit (propriété non standard) */
+    position: sticky; /* Reste visible au défilement */
+    top: 0; /* Collé en haut */
+    z-index: 1000; /* Au-dessus des autres éléments */
+    padding: 1rem 0; /* Espacement vertical */
+    margin-bottom: 0.8rem; /* Espace sous le header */
+    position: relative; /* Pour les enfants positionnés absolument */
+    overflow: hidden; /* Cache les débordements */
+}
+
+/* Motif de fond décoratif pour le header */
+.header-pattern {
+    position: absolute; /* Se positionne sur tout le header */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Ne bloque pas les clics */
+}
+
+/* Formes géométriques pour le motif */
+.pattern-circle, .pattern-square, .pattern-triangle {
+    position: absolute; /* Positionnement libre */
+    opacity: 0.1; /* Très transparent */
+    border-radius: 50%; /* Forme circulaire par défaut */
+}
+
+.pattern-circle {
+    background: rgba(255, 255, 255, 0.3); /* Cercle blanc semi-transparent */
+    border-radius: 50%; /* Forme circulaire */
+}
+
+.pattern-square {
+    background: rgba(231, 76, 60, 0.2); /* Carré rouge semi-transparent */
+    border-radius: 10px; /* Coins arrondis */
+}
+
+.pattern-triangle {
+    width: 0; /* Largeur nulle pour forme triangulaire */
+    height: 0; /* Hauteur nulle pour forme triangulaire */
+    border-left: 15px solid transparent; /* Côté gauche transparent */
+    border-right: 15px solid transparent; /* Côté droit transparent */
+    border-bottom: 26px solid rgba(39, 174, 96, 0.2); /* Base verte */
+    border-radius: 0; /* Pas d'arrondi pour triangle */
+}
+
+/* Positionnement et animation des motifs */
+.pattern-1 {
+    width: 80px; /* Grand cercle */
+    height: 80px;
+    top: -20px; /* Partiellement hors du header */
+    right: 10%; /* Position horizontale */
+    animation: float 6s ease-in-out infinite; /* Animation de flottement */
+}
+
+.pattern-2 {
+    width: 40px; /* Petit cercle */
+    height: 40px;
+    bottom: 10px; /* Près du bas */
+    left: 5%; /* Position horizontale */
+    animation: float 4s ease-in-out infinite reverse; /* Animation inversée */
+}
+
+.pattern-3 {
+    width: 60px; /* Carré moyen */
+    height: 60px;
+    top: 50%; /* Au centre vertical */
+    right: 5%; /* Position horizontale */
+    animation: float 5s ease-in-out infinite 1s; /* Animation avec délai */
+}
+
+.pattern-4 {
+    bottom: -10px; /* Partiellement hors du header */
+    right: 15%; /* Position horizontale */
+    animation: float 7s ease-in-out infinite 0.5s; /* Animation avec délai */
+}
+
+/* Animation de flottement pour les motifs */
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); /* Position et rotation initiales */
+    }
+    50% { 
+        transform: translateY(-10px) rotate(5deg); /* Lève et tourne légèrement */
+    }
+}
+
+/* Conteneur du header */
+.conteneur-header {
+    display: flex; /* Aligne logo et navigation */
+    justify-content: space-between; /* Logo à gauche, nav à droite */
+    align-items: center; /* Centre verticalement */
+    padding: 0 1.5rem; /* Espacement horizontal */
+    position: relative; /* Pour le z-index */
+    z-index: 2; /* Au-dessus du motif de fond */
+}
+
+/* Logo amélioré avec animations */
+.logo {
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    text-decoration: none; /* Supprime le soulignement */
+    font-weight: 700; /* Texte en gras */
+    font-size: 1.5rem; /* Taille importante */
+    color: var(--blanc-creme); /* Texte blanc */
+    text-shadow: var(--ombre-text); /* Ombre de texte */
+    transition: transform 0.3s ease; /* Animation de transformation */
+}
+
+.logo:hover {
+    transform: scale(1.05); /* Légère augmentation au survol */
+}
+
+/* Conteneur de l'icône du logo */
+.logo-icon {
+    position: relative; /* Pour le positionnement des formes */
+    width: 45px; /* Largeur fixe */
+    height: 45px; /* Hauteur fixe */
+    margin-right: 12px; /* Espace à droite */
+}
+
+/* Version réduite du logo */
+.logo-icon.small {
+    width: 35px; /* Largeur réduite */
+    height: 35px; /* Hauteur réduite */
+    margin-right: 10px; /* Espace réduit */
+}
+
+/* Carré du logo */
+.logo-square {
+    width: 30px; /* Dimensions */
+    height: 30px;
+    background: linear-gradient(45deg, var(--orange-vif), var(--rouge-corail));
+    /* Dégradé diagonal orange à rouge */
+    border-radius: 8px; /* Coins arrondis */
+    position: absolute; /* Positionnement dans le conteneur */
+    top: 0; /* En haut */
+    left: 0; /* À gauche */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Ombre */
+    transition: all 0.3s ease; /* Animation fluide */
+}
+
+/* Effet de rotation au survol du logo */
+.logo:hover .logo-square {
+    transform: rotate(45deg); /* Rotation de 45 degrés */
+}
+
+/* Cercle du logo */
+.logo-circle {
+    width: 20px; /* Dimensions */
+    height: 20px;
+    background: linear-gradient(45deg, var(--bleu-accent), var(--vert-emeraude));
+    /* Dégradé diagonal bleu à vert */
+    border-radius: 50%; /* Forme circulaire parfaite */
+    position: absolute; /* Positionnement dans le conteneur */
+    bottom: 0; /* En bas */
+    right: 0; /* À droite */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Ombre */
+    transition: all 0.3s ease; /* Animation fluide */
+}
+
+/* Effet d'agrandissement au survol du logo */
+.logo:hover .logo-circle {
+    transform: scale(1.2); /* Légère augmentation */
+}
+
+/* Point blanc du logo */
+.logo-dot {
+    width: 8px; /* Très petit */
+    height: 8px;
+    background: var(--blanc-creme); /* Couleur blanc crème */
+    border-radius: 50%; /* Forme circulaire */
+    position: absolute; /* Positionnement dans le conteneur */
+    top: 6px; /* Position précise */
+    right: 6px; /* Position précise */
+}
+
+/* Texte du logo */
+.logo-text {
+    font-size: 1.4rem; /* Taille importante */
+    letter-spacing: 0.5px; /* Espacement des lettres */
+}
+
+/* Partie colorée du texte du logo */
+.logo-text span {
+    color: var(--orange-vif); /* Couleur orange */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Ombre de texte */
+}
+
+/* Menu burger pour version mobile */
+.menu-burger {
+    display: none; /* Caché sur desktop */
+    flex-direction: column; /* Empile les barres */
+    justify-content: space-between; /* Espace uniformément */
+    width: 30px; /* Largeur fixe */
+    height: 21px; /* Hauteur fixe */
+    cursor: pointer; /* Curseur pointer */
+    z-index: 3; /* Au-dessus de la navigation */
+}
+
+/* Barres du menu burger */
+.menu-burger span {
+    display: block; /* Comportement de bloc */
+    height: 3px; /* Épaisseur des barres */
+    width: 100%; /* Pleine largeur */
+    background-color: var(--blanc-creme); /* Couleur blanc crème */
+    border-radius: 3px; /* Légers arrondis */
+    transition: all 0.3s ease; /* Animation fluide */
+    box-shadow: var(--ombre-text); /* Ombre subtile */
+}
+
+/* Transformation du menu burger en croix */
+.menu-burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px); /* Rotation et translation */
+}
+
+.menu-burger.active span:nth-child(2) {
+    opacity: 0; /* Rend invisible */
+}
+
+.menu-burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px); /* Rotation et translation */
+}
+
+/* Navigation principale */
+.nav-principale {
+    display: flex; /* Disposition flexible */
+    position: relative; /* Pour les pseudo-éléments */
+}
+
+/* Motif de fond pour la navigation */
+.nav-pattern {
+    position: absolute; /* Couvre toute la navigation */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    /* Dégradé horizontal transparent-blanc-transparent */
+    opacity: 0; /* Invisible par défaut */
+    transition: opacity 0.3s ease; /* Apparition fluide */
+}
+
+/* Affichage du motif au survol de la navigation */
+.nav-principale:hover .nav-pattern {
+    opacity: 1; /* Devient visible */
+}
+
+/* Liste de navigation */
+.liste-nav {
+    display: flex; /* Aligne les éléments côte à côte */
+    list-style: none; /* Supprime les puces */
+    background: rgba(255, 255, 255, 0.1); /* Fond blanc semi-transparent */
+    backdrop-filter: blur(10px); /* Effet de flou derrière */
+    border-radius: 25px; /* Coins très arrondis */
+    padding: 0.5rem 1rem; /* Espacement interne */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Bordure blanche subtile */
+}
+
+/* Éléments de la liste de navigation */
+.liste-nav li {
+    margin-left: 0.5rem; /* Espace entre les éléments */
+}
+
+/* Liens de navigation */
+.liste-nav a {
+    color: var(--blanc-creme); /* Texte blanc */
+    text-decoration: none; /* Supprime le soulignement */
+    font-weight: 500; /* Poids moyen */
+    padding: 0.5rem 1rem; /* Espacement interne */
+    position: relative; /* Pour les pseudo-éléments */
+    transition: all 0.3s ease; /* Animation fluide */
+    border-radius: 20px; /* Coins arrondis */
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    gap: 0.5rem; /* Espace entre icône et texte */
+    text-shadow: var(--ombre-text); /* Ombre de texte */
+}
+
+/* Effet de survol sur les liens */
+.liste-nav a:hover {
+    background: rgba(255, 255, 255, 0.2); /* Fond blanc plus visible */
+    transform: translateY(-2px); /* Lève légèrement */
+}
+
+/* Lien actif (page courante) */
+.liste-nav a.active {
+    background: var(--orange-vif); /* Fond orange */
+    color: var(--blanc-creme); /* Texte blanc */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Ombre */
+}
+
+/* Indicateur triangulaire sous le lien actif */
+.liste-nav a.active::before {
+    content: ''; /* Nécessaire pour le pseudo-élément */
+    position: absolute; /* Se positionne sous le lien */
+    bottom: -5px; /* Juste en dessous */
+    left: 50%; /* Commence au centre */
+    transform: translateX(-50%); /* Centre précisément */
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent; /* Côtés transparents */
+    border-right: 5px solid transparent;
+    border-bottom: 5px solid var(--orange-vif); /* Base orange */
+}
+
+/* Icônes dans la navigation */
+.liste-nav i {
+    font-size: 0.9rem; /* Taille réduite */
+}
+
+/* Footer avec motifs élaborés */
+.footer {
+    background: var(--degrade-footer); /* Dégradé sombre */
+    color: var(--blanc-creme); /* Texte blanc */
+    margin-top: 4rem; /* Grand espace au-dessus */
+    position: relative; /* Pour les motifs */
+    overflow: hidden; /* Cache les débordements */
+}
+
+/* Motif de fond du footer */
+.footer-pattern {
+    position: absolute; /* Couvre tout le footer */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Ne bloque pas les clics */
+}
+
+/* Vague décorative en haut du footer */
+.footer-wave {
+    position: absolute; /* Se positionne en haut */
+    top: -50px; /* Partiellement hors du footer */
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%23f8f9fa"></path></svg>');
+    /* SVG de vague en ligne */
+    background-size: cover; /* Ajuste à l'espace */
+}
+
+/* Engrenages animés */
+.pattern-gear {
+    position: absolute; /* Positionnement libre */
+    font-size: 2rem; /* Taille importante */
+    opacity: 0.1; /* Très transparent */
+    animation: rotate 20s linear infinite; /* Rotation continue */
+}
+
+/* Premier engrenage */
+.gear-1 {
+    top: 20%; /* Position verticale */
+    left: 10%; /* Position horizontale */
+    animation-duration: 25s; /* Vitesse spécifique */
+}
+
+/* Deuxième engrenage */
+.gear-2 {
+    bottom: 30%; /* Position verticale */
+    right: 15%; /* Position horizontale */
+    animation-duration: 30s; /* Vitesse différente */
+    animation-direction: reverse; /* Rotation inverse */
+}
+
+/* Animation de rotation */
+@keyframes rotate {
+    from { 
+        transform: rotate(0deg); /* Départ à 0 degré */
+    }
+    to { 
+        transform: rotate(360deg); /* Arrivée à 360 degrés */
+    }
+}
+
+/* Motif de circuit imprimé */
+.pattern-circuit {
+    position: absolute; /* En bas à droite */
+    bottom: 0;
+    right: 0;
+    width: 200px; /* Largeur fixe */
+    height: 150px; /* Hauteur fixe */
+    background: 
+        linear-gradient(90deg, transparent 49%, rgba(52, 152, 219, 0.1) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(52, 152, 219, 0.1) 50%, transparent 51%);
+    /* Grille de lignes horizontales et verticales */
+    background-size: 20px 20px; /* Taille de la grille */
+    opacity: 0.3; /* Semi-transparent */
+}
+
+/* Grille du contenu du footer */
+.conteneur-footer {
+    display: grid; /* Utilise CSS Grid */
+    grid-template-columns: 2fr 1fr 1fr 1fr; /* 4 colonnes avec la première plus large */
+    gap: 2rem; /* Espace entre les colonnes */
+    padding: 3rem 1.5rem; /* Espacement interne */
+    position: relative; /* Pour le z-index */
+    z-index: 2; /* Au-dessus des motifs */
+}
+
+/* Logo dans le footer */
+.footer-logo {
+    display: flex; /* Aligne logo et texte */
+    align-items: center; /* Centre verticalement */
+    margin-bottom: 1rem; /* Espace sous le logo */
+}
+
+/* Description dans le footer */
+.footer-description {
+    margin-bottom: 1.5rem; /* Espace sous la description */
+    line-height: 1.6; /* Bon espacement entre les lignes */
+    opacity: 0.9; /* Légère transparence */
+}
+
+/* Titres des sections du footer */
+.section-footer h3 {
+    color: var(--orange-vif); /* Couleur orange */
+    margin-bottom: 1.5rem; /* Espace sous le titre */
+    font-size: 1.25rem; /* Taille importante */
+    position: relative; /* Pour le pseudo-élément */
+    padding-bottom: 0.5rem; /* Espace pour la barre */
+}
+
+/* Barre colorée sous les titres */
+.section-footer h3::after {
+    content: ''; /* Nécessaire pour le pseudo-élément */
+    position: absolute; /* Se positionne sous le titre */
+    bottom: 0; /* En bas */
+    left: 0; /* À gauche */
+    width: 40px; /* Largeur fixe */
+    height: 2px; /* Épaisseur */
+    background-color: var(--rouge-corail); /* Couleur rouge */
+}
+
+/* Listes dans le footer */
+.liste-footer {
+    list-style: none; /* Supprime les puces */
+}
+
+/* Éléments des listes */
+.liste-footer li {
+    margin-bottom: 0.75rem; /* Espace entre les éléments */
+}
+
+/* Liens dans les listes */
+.liste-footer a {
+    color: var(--gris-doux); /* Texte gris clair */
+    text-decoration: none; /* Supprime le soulignement */
+    transition: all 0.3s ease; /* Animation fluide */
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    gap: 0.5rem; /* Espace entre icône et texte */
+}
+
+/* Effet de survol sur les liens */
+.liste-footer a:hover {
+    color: var(--orange-vif); /* Couleur orange */
+    transform: translateX(5px); /* Décalage à droite */
+}
+
+/* Conteneur des informations de contact */
+.contact-info {
+    display: flex; /* Disposition flexible */
+    flex-direction: column; /* Empile les éléments */
+    gap: 1rem; /* Espace entre les éléments */
+}
+
+/* Items de contact */
+.contact-item {
+    display: flex; /* Aligne icône et texte */
+    align-items: flex-start; /* Aligne en haut */
+    gap: 1rem; /* Espace entre icône et texte */
+}
+
+/* Icônes de contact */
+.contact-item i {
+    color: var(--orange-vif); /* Couleur orange */
+    margin-top: 0.25rem; /* Alignement vertical */
+    font-size: 1.1rem; /* Taille légèrement augmentée */
+}
+
+/* Texte en gras dans les contacts */
+.contact-item strong {
+    display: block; /* Comportement de bloc */
+    margin-bottom: 0.25rem; /* Espace sous le texte en gras */
+    color: var(--blanc-creme); /* Texte blanc */
+}
+
+/* Paragraphes dans les contacts */
+.contact-item p {
+    margin: 0; /* Supprime les marges */
+    opacity: 0.9; /* Légère transparence */
+    line-height: 1.4; /* Bon espacement */
+}
+
+/* Conteneur des certifications */
+.footer-certifications {
+    display: flex; /* Aligne les certifications */
+    gap: 1rem; /* Espace entre les certifications */
+    margin-top: 1.5rem; /* Espace au-dessus */
+    flex-wrap: wrap; /* Permet le retour à la ligne */
+}
+
+/* Badges de certification */
+.certification {
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    gap: 0.5rem; /* Espace entre icône et texte */
+    background: rgba(255, 255, 255, 0.1); /* Fond blanc semi-transparent */
+    padding: 0.5rem 1rem; /* Espacement interne */
+    border-radius: 20px; /* Coins arrondis */
+    font-size: 0.9rem; /* Taille réduite */
+    backdrop-filter: blur(10px); /* Effet de flou */
+}
+
+/* Icônes dans les certifications */
+.certification i {
+    color: var(--vert-emeraude); /* Couleur verte */
+}
+
+/* Section bas du footer */
+.footer-bottom {
+    background: rgba(0, 0, 0, 0.3); /* Fond noir semi-transparent */
+    padding: 1.5rem 0; /* Espacement vertical */
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Ligne de séparation */
+}
+
+/* Conteneur du bas du footer */
+.footer-bottom .conteneur-footer {
+    display: flex; /* Aligne les éléments */
+    justify-content: space-between; /* Répartit l'espace */
+    align-items: center; /* Centre verticalement */
+    padding: 0 1.5rem; /* Espacement horizontal */
+    gap: 1rem; /* Espace entre les éléments */
+}
+
+/* Copyright */
+.footer-copyright p {
+    margin: 0; /* Supprime les marges */
+    opacity: 0.8; /* Légère transparence */
+}
+
+.footer-copyright {
+    display: flex; /* Pour centrage facile */
+    justify-content: center; /* Centre horizontalement */
+    align-items: center; /* Centre verticalement */
+}
+
+/* Liens légaux */
+.footer-legal {
+    display: flex; /* Aligne les liens */
+    gap: 1.5rem; /* Espace entre les liens */
+}
+
+.footer-legal a {
+    color: var(--gris-doux); /* Texte gris clair */
+    text-decoration: none; /* Supprime le soulignement */
+    font-size: 0.9rem; /* Taille réduite */
+    transition: color 0.3s ease; /* Animation de couleur */
+}
+
+.footer-legal a:hover {
+    color: var(--orange-vif); /* Couleur orange au survol */
+}
+
+/* Section des méthodes de paiement */
+.footer-payments {
+    display: flex; /* Disposition flexible */
+    align-items: center; /* Centre verticalement */
+}
+
+.payment-methods {
+    display: flex; /* Aligne les icônes */
+    gap: 1rem; /* Espace entre les icônes */
+    font-size: 1.5rem; /* Taille importante */
+}
+
+.payment-methods i {
+    opacity: 0.7; /* Semi-transparent */
+    transition: all 0.3s ease; /* Animation fluide */
+    cursor: pointer; /* Curseur pointer */
+}
+
+.payment-methods i:hover {
+    opacity: 1; /* Pleine opacité */
+    transform: scale(1.2); /* Légère augmentation */
+    color: var(--orange-vif); /* Couleur orange */
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Tablettes (écran ≤ 1024px) */
+@media (max-width: 1024px) {
+    .conteneur-footer {
+        grid-template-columns: 1fr 1fr; /* 2 colonnes sur tablettes */
+    }
+}
+
+/* Mobiles (écran ≤ 768px) */
+@media (max-width: 768px) {
+    .menu-burger {
+        display: flex; /* Affiche le menu burger */
+    }
+    
+    .nav-principale {
+        position: fixed; /* Fixe pour couvrir l'écran */
+        top: 80px; /* Sous le header */
+        left: -100%; /* Caché à gauche */
+        width: 80%; /* 80% de la largeur */
+        height: calc(100vh - 80px); /* Hauteur restante */
+        background: var(--degrade-header); /* Même fond que header */
+        flex-direction: column; /* Empile les éléments */
+        transition: left 0.3s ease; /* Animation de slide */
+        box-shadow: var(--ombre-portee); /* Ombre */
+        z-index: 999; /* Très élevé */
+        backdrop-filter: blur(20px); /* Effet de flou */
+        border-right: 1px solid rgba(255, 255, 255, 0.2); /* Bordure droite */
+    }
+    
+    .nav-principale.active {
+        left: 0; /* Affiche depuis la gauche */
+    }
+    
+    .liste-nav {
+        flex-direction: column; /* Empile les liens */
+        padding: 2rem; /* Espacement interne */
+        background: transparent; /* Fond transparent */
+        border: none; /* Pas de bordure */
+        border-radius: 0; /* Pas d'arrondi */
+        width: 100%; /* Pleine largeur */
+    }
+    
+    .liste-nav li {
+        margin: 0 0 1rem 0; /* Espace vertical entre les liens */
+    }
+    
+    .liste-nav a {
+        padding: 1rem; /* Espacement interne augmenté */
+        border-radius: 10px; /* Coins arrondis */
+        justify-content: flex-start; /* Aligne à gauche */
+    }
+    
+    .conteneur-footer {
+        grid-template-columns: 1fr; /* 1 colonne sur mobiles */
+        text-align: center; /* Centre le texte */
+    }
+    
+    .section-footer h3::after {
+        left: 50%; /* Centre la barre */
+        transform: translateX(-50%); /* Centre précisément */
+    }
+    
+    .footer-bottom .conteneur-footer {
+        flex-direction: column; /* Empile les éléments */
+        gap: 1rem; /* Espace entre les éléments */
+        text-align: center; /* Centre le texte */
+    }
+    
+    .footer-legal {
+        flex-direction: column; /* Empile les liens */
+        gap: 0.5rem; /* Petit espace */
+    }
+    
+    .contact-item {
+        justify-content: center; /* Centre les contacts */
+        text-align: center; /* Centre le texte */
+    }
+    
+    .footer-certifications {
+        justify-content: center; /* Centre les certifications */
+    }
+}
+
+/* Très petits écrans (écran ≤ 480px) */
+@media (max-width: 480px) {
+    .conteneur-header {
+        padding: 0 1rem; /* Espacement réduit */
+    }
+    
+    .logo-text {
+        font-size: 1.2rem; /* Taille réduite */
+    }
+    
+    .logo-icon {
+        width: 35px; /* Taille réduite */
+        height: 35px; /* Taille réduite */
+        margin-right: 8px; /* Espace réduit */
+    }
+    
+    .logo-square {
+        width: 25px; /* Taille réduite */
+        height: 25px; /* Taille réduite */
+    }
+    
+    .logo-circle {
+        width: 15px; /* Taille réduite */
+        height: 15px; /* Taille réduite */
+    }
+}

@@ -1,0 +1,701 @@
+/* 
+commande.css - Styles pour la page de commande
+Contient tous les styles spécifiques au formulaire de commande
+*/
+
+/* Section principale de commande */
+.section-commande {
+    padding: 2rem 0 4rem; /* Espacement vertical généreux */
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    /* Dégradé de gris très subtil pour l'arrière-plan */
+    min-height: 100vh; /* Prend au moins toute la hauteur de l'écran */
+}
+    
+/* En-tête de la section commande */
+.commande-header {
+    text-align: center; /* Centre le contenu */
+    margin-bottom: 3rem; /* Grand espace sous l'en-tête */
+}
+    
+/* Titre principal de la page commande */
+.commande-header .titre-principal {
+    font-size: 2.5rem; /* Taille importante pour impact */
+    background: linear-gradient(135deg, var(--bleu-marine) 0%, var(--bleu-accent) 100%);
+    /* Dégradé de bleu pour le texte */
+    -webkit-text-fill-color: transparent; /* Texte transparent pour voir le dégradé */
+    margin-bottom: 1rem; /* Espace sous le titre */
+}
+    
+/* Sous-titre de la page commande */
+.commande-header .sous-titre {
+    font-size: 1.2rem; /* Taille légèrement augmentée */
+    color: var(--gris-texte); /* Couleur grise pour contraste doux */
+}
+    
+/* Conteneur du formulaire de commande */
+.formulaire-commande-container {
+    background-color: var(--blanc-creme); /* Fond blanc */
+    border-radius: 20px; /* Coins très arrondis */
+    box-shadow: var(--ombre-portee); /* Ombre prononcée pour effet de profondeur */
+    overflow: hidden; /* Cache tout débordement */
+    max-width: 800px; /* Largeur maximale fixe */
+    margin: 0 auto; /* Centre le conteneur horizontalement */
+}
+    
+/* Section de progression (étapes) */
+.commande-progress {
+    padding: 2rem 2rem 1rem; /* Espacement interne */
+    background: var(--degrade-principal); /* Dégradé principal du site */
+    color: white; /* Texte blanc pour contraste */
+}
+    
+/* Barre de progression globale */
+.progress-bar {
+    height: 6px; /* Épaisseur visible */
+    background: rgba(255, 255, 255, 0.3); /* Fond blanc semi-transparent */
+    border-radius: 3px; /* Légers arrondis */
+    margin-bottom: 2rem; /* Espace sous la barre */
+    overflow: hidden; /* Cache le débordement du remplissage */
+}
+    
+/* Partie remplie de la barre de progression */
+.progress-fill {
+    height: 100%; /* Prend toute la hauteur de la barre */
+    background: var(--orange-vif); /* Couleur orange pour la progression */
+    border-radius: 3px; /* Mêmes arrondis que la barre */
+    transition: width 0.5s ease; /* Animation fluide du remplissage */
+    width: 0%; /* Commence à 0%, sera modifié par JavaScript */
+}
+    
+/* Conteneur des étapes de progression */
+.progress-steps {
+    display: flex; /* Aligne les étapes côte à côte */
+    justify-content: space-between; /* Répartit l'espace entre les étapes */
+    position: relative; /* Pour positionnement des enfants */
+}
+    
+/* Étape individuelle de progression */
+.progress-step {
+    display: flex; /* Aligne numéro et label */
+    flex-direction: column; /* Empile numéro au-dessus du label */
+    align-items: center; /* Centre horizontalement */
+    position: relative; /* Pour le positionnement du séparateur */
+    z-index: 2; /* Au-dessus de la barre de progression */
+}
+    
+/* Cercle du numéro d'étape */
+.step-number {
+    width: 40px; /* Largeur fixe pour forme carrée */
+    height: 40px; /* Hauteur fixe pour forme carrée */
+    border-radius: 50%; /* Transforme en cercle parfait */
+    background: rgba(255, 255, 255, 0.3); /* Fond blanc semi-transparent */
+    display: flex; /* Pour centrer le numéro */
+    align-items: center; /* Centre verticalement */
+    justify-content: center; /* Centre horizontalement */
+    font-weight: bold; /* Numéro en gras */
+    margin-bottom: 0.5rem; /* Espace sous le numéro */
+    transition: all 0.3s ease; /* Animation fluide pour tous les changements */
+    border: 2px solid transparent; /* Bordure transparente par défaut */
+}
+    
+/* Style de l'étape active */
+.progress-step.active .step-number {
+    background: var(--orange-vif); /* Fond orange pour étape active */
+    border-color: white; /* Bordure blanche */
+    transform: scale(1.1); /* Légère augmentation de taille */
+}
+    
+/* Label de l'étape */
+.step-label {
+    font-size: 0.9rem; /* Taille réduite */
+    font-weight: 500; /* Poids moyen */
+    opacity: 0.8; /* Légère transparence pour inactif */
+}
+    
+/* Style du label pour étape active */
+.progress-step.active .step-label {
+    opacity: 1; /* Pleine opacité */
+    font-weight: 600; /* Texte semi-gras */
+}
+    
+/* Contenu du formulaire */
+.contenu-formulaire {
+    padding: 2rem; /* Espacement interne généreux */
+}
+    
+/* Conteneur de chaque étape (caché par défaut) */
+.etape-contenu {
+    display: none; /* Masqué par défaut */
+}
+    
+/* Étape active visible */
+.etape-contenu.active {
+    display: block; /* Rend visible */
+    animation: fadeInUp 0.5s ease; /* Animation d'apparition */
+}
+    
+/* Animation d'apparition des étapes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0; /* Commence invisible */
+        transform: translateY(20px); /* Commence 20px plus bas */
+    }
+    to {
+        opacity: 1; /* Finit complètement visible */
+        transform: translateY(0); /* Remonte à sa position normale */
+    }
+}
+    
+/* En-tête de chaque étape */
+.etape-header {
+    display: flex; /* Aligne icône et titre */
+    align-items: center; /* Centre verticalement */
+    gap: 1rem; /* Espace entre icône et titre */
+    margin-bottom: 2rem; /* Espace sous l'en-tête */
+    padding-bottom: 1rem; /* Espace pour la bordure */
+    border-bottom: 2px solid var(--gris-doux); /* Ligne de séparation */
+}
+    
+/* Icône de l'étape */
+.etape-icon {
+    font-size: 2rem; /* Grande taille pour visibilité */
+}
+    
+/* Titre de l'étape */
+.etape-header h3 {
+    color: var(--bleu-marine); /* Couleur bleu marine */
+    margin: 0; /* Supprime les marges par défaut */
+    font-size: 1.5rem; /* Taille importante */
+}
+    
+/* Grille pour les champs du formulaire */
+.form-grid {
+    display: grid; /* Utilise CSS Grid pour disposition précise */
+    grid-template-columns: 1fr 1fr; /* Deux colonnes de largeur égale */
+    gap: 1.5rem; /* Espace entre les champs */
+}
+    
+/* Groupe de formulaire individuel */
+.groupe-formulaire {
+    margin-bottom: 1.5rem; /* Espace sous chaque groupe */
+    position: relative; /* Pour les effets de focus */
+}
+    
+/* Groupe qui prend toute la largeur */
+.groupe-formulaire.full-width {
+    grid-column: 1 / -1; /* S'étend sur les deux colonnes */
+}
+    
+/* Label des champs */
+.label-formulaire {
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    gap: 0.5rem; /* Espace entre icône et texte */
+    margin-bottom: 0.5rem; /* Espace sous le label */
+    font-weight: 600; /* Texte semi-gras */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+    transition: all 0.3s ease; /* Animation fluide */
+}
+    
+/* Effet de focus sur le groupe */
+.groupe-formulaire.focused .label-formulaire {
+    color: var(--bleu-accent); /* Change la couleur en bleu */
+}
+    
+/* Styles communs pour tous les champs de saisie */
+.input-formulaire, .select-formulaire, .textarea-formulaire {
+    width: 100%; /* Prend toute la largeur disponible */
+    padding: 1rem; /* Espacement interne confortable */
+    border: 2px solid var(--gris-doux); /* Bordure grise légère */
+    border-radius: 12px; /* Coins arrondis */
+    font-size: 1rem; /* Taille de police normale */
+    transition: all 0.3s ease; /* Animation fluide */
+    background-color: var(--blanc-creme); /* Fond blanc */
+    font-family: inherit; /* Hérite de la police du parent */
+}
+    
+/* Effet de focus sur les champs */
+.input-formulaire:focus, .select-formulaire:focus, .textarea-formulaire:focus {
+    border-color: var(--bleu-accent); /* Bordure bleue au focus */
+    outline: none; /* Supprime le contour par défaut */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1); /* Ombre bleue subtile */
+    transform: translateY(-2px); /* Lève légèrement le champ */
+}
+    
+/* Style d'erreur pour les champs */
+.input-formulaire.error, .select-formulaire.error, .textarea-formulaire.error {
+    border-color: var(--rouge-corail); /* Bordure rouge pour erreur */
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1); /* Ombre rouge subtile */
+}
+    
+/* Zone de texte spécifique */
+.textarea-formulaire {
+    resize: vertical; /* Permet le redimensionnement vertical seulement */
+    min-height: 100px; /* Hauteur minimale */
+}
+    
+/* Navigation entre les étapes */
+.navigation-formulaire {
+    display: flex; /* Aligne les boutons */
+    justify-content: space-between; /* Précédent à gauche, suivant à droite */
+    padding: 1.5rem 2rem; /* Espacement interne */
+    border-top: 1px solid var(--gris-doux); /* Ligne de séparation en haut */
+    background-color: var(--gris-doux); /* Fond gris léger */
+}
+    
+/* Styles de base pour les boutons */
+.bouton {
+    display: inline-flex; /* Flex pour alignement facile */
+    align-items: center; /* Centre verticalement */
+    gap: 0.5rem; /* Espace entre icône et texte */
+    padding: 0.75rem 1.5rem; /* Espacement interne */
+    border-radius: 12px; /* Coins arrondis */
+    text-decoration: none; /* Supprime le soulignement */
+    font-weight: 600; /* Texte semi-gras */
+    transition: all 0.3s ease; /* Animation fluide */
+    border: none; /* Supprime la bordure par défaut */
+    cursor: pointer; /* Curseur pointer */
+    font-size: 1rem; /* Taille normale */
+}
+    
+/* Bouton primaire (suivant) */
+.bouton-primaire {
+    background-color: var(--bleu-accent); /* Fond bleu */
+    color: var(--blanc-creme); /* Texte blanc */
+}
+    
+/* Effet de survol bouton primaire */
+.bouton-primaire:hover {
+    background-color: #2980b9; /* Bleu légèrement plus foncé */
+    transform: translateY(-2px); /* Lève légèrement */
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3); /* Ombre bleue */
+}
+    
+/* Bouton secondaire (précédent) */
+.bouton-secondaire {
+    background-color: var(--gris-moyen); /* Fond gris */
+    color: var(--bleu-marine); /* Texte bleu marine */
+}
+    
+/* Effet de survol bouton secondaire */
+.bouton-secondaire:hover {
+    background-color: #95a5a6; /* Gris légèrement plus foncé */
+    transform: translateY(-2px); /* Lève légèrement */
+}
+    
+/* Bouton de succès (confirmation) */
+.bouton-success {
+    background-color: var(--vert-emeraude); /* Fond vert */
+    color: var(--blanc-creme); /* Texte blanc */
+}
+    
+/* Effet de survol bouton succès */
+.bouton-success:hover {
+    background-color: #219653; /* Vert légèrement plus foncé */
+    transform: translateY(-2px); /* Lève légèrement */
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3); /* Ombre verte */
+}
+    
+/* Encadré d'information important */
+.info-important {
+    display: flex; /* Aligne icône et contenu */
+    align-items: flex-start; /* Aligne en haut */
+    gap: 1rem; /* Espace entre icône et texte */
+    background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
+    /* Dégradé vert très léger */
+    border: 1px solid var(--vert-emeraude); /* Bordure verte */
+    border-radius: 12px; /* Coins arrondis */
+    padding: 1.5rem; /* Espacement interne */
+    margin-top: 2rem; /* Espace au-dessus */
+}
+    
+/* Icône d'information */
+.info-icon {
+    font-size: 1.5rem; /* Taille visible */
+    color: var(--vert-emeraude); /* Couleur verte */
+}
+    
+/* Contenu de l'information */
+.info-content h4 {
+    margin: 0 0 0.5rem 0; /* Espace sous le titre */
+    color: var(--vert-emeraude); /* Couleur verte */
+}
+    
+.info-content p {
+    margin: 0; /* Supprime les marges */
+    color: var(--gris-texte); /* Couleur grise */
+}
+    
+/* Messages d'alerte */
+.message-alert {
+    display: flex; /* Aligne icône et contenu */
+    align-items: center; /* Centre verticalement */
+    gap: 1rem; /* Espace entre icône et texte */
+    padding: 1.5rem; /* Espacement interne */
+    border-radius: 12px; /* Coins arrondis */
+    margin-bottom: 2rem; /* Espace sous le message */
+    max-width: 800px; /* Largeur maximale */
+    margin-left: auto; /* Centre le message */
+    margin-right: auto; /* Centre le message */
+}
+    
+/* Message d'erreur spécifique */
+.message-alert.erreur {
+    background: linear-gradient(135deg, #ffeaea 0%, #f8d7da 100%);
+    /* Dégradé rouge très léger */
+    border: 1px solid var(--rouge-corail); /* Bordure rouge */
+    color: var(--rouge-corail); /* Texte rouge */
+}
+    
+/* Icône d'alerte */
+.alert-icon {
+    font-size: 1.5rem; /* Taille visible */
+}
+    
+/* Contenu de l'alerte */
+.alert-content h4 {
+    margin: 0 0 0.5rem 0; /* Espace sous le titre */
+}
+    
+.alert-content p {
+    margin: 0; /* Supprime les marges */
+}
+    
+/* Modal de confirmation (caché par défaut) */
+.modal-confirmation {
+    display: none; /* Caché par défaut */
+    position: fixed; /* Reste en place au défilement */
+    top: 0;
+    left: 0;
+    width: 100%; /* Prend toute la largeur */
+    height: 100%; /* Prend toute la hauteur */
+    background: rgba(0, 0, 0, 0.7); /* Fond semi-transparent sombre */
+    z-index: 1000; /* Au-dessus de tout */
+    align-items: center; /* Centre verticalement */
+    justify-content: center; /* Centre horizontalement */
+    padding: 1rem; /* Marge de sécurité sur mobile */
+}
+    
+/* Contenu du modal */
+.modal-contenu {
+    background: var(--blanc-creme); /* Fond blanc */
+    border-radius: 20px; /* Coins très arrondis */
+    box-shadow: var(--ombre-portee); /* Ombre prononcée */
+    max-width: 600px; /* Largeur maximale */
+    width: 100%; /* Prend toute la largeur disponible */
+    max-height: 90vh; /* Hauteur maximale relative à l'écran */
+    overflow-y: auto; /* Défilement vertical si nécessaire */
+    animation: modalSlideIn 0.3s ease; /* Animation d'apparition */
+}
+    
+/* Animation d'apparition du modal */
+@keyframes modalSlideIn {
+    from {
+        opacity: 0; /* Commence invisible */
+        transform: translateY(-50px) scale(0.9); /* Plus haut et plus petit */
+    }
+    to {
+        opacity: 1; /* Finit visible */
+        transform: translateY(0) scale(1); /* Position et taille normales */
+    }
+}
+    
+/* En-tête du modal */
+.modal-header {
+    background: var(--degrade-principal); /* Dégradé principal */
+    color: white; /* Texte blanc */
+    padding: 2rem; /* Espacement interne généreux */
+    text-align: center; /* Centre le contenu */
+    border-radius: 20px 20px 0 0; /* Arrondis seulement en haut */
+}
+    
+/* Icône de succès */
+.success-icon {
+    font-size: 3rem; /* Très grande icône */
+    margin-bottom: 1rem; /* Espace sous l'icône */
+}
+    
+/* Titre du modal */
+.modal-header h2 {
+    margin: 0 0 0.5rem 0; /* Espace sous le titre */
+    font-size: 1.8rem; /* Taille importante */
+}
+    
+/* Sous-titre du modal */
+.modal-sous-titre {
+    margin: 0; /* Supprime les marges */
+    opacity: 0.9; /* Légère transparence */
+}
+    
+/* Corps du modal */
+.modal-body {
+    padding: 2rem; /* Espacement interne */
+}
+    
+/* Résumé de la commande */
+.commande-resume {
+    display: flex; /* Disposition flexible */
+    flex-direction: column; /* Empile les éléments */
+    gap: 1rem; /* Espace entre les éléments */
+    margin-bottom: 2rem; /* Espace sous le résumé */
+}
+    
+/* Élément individuel du résumé */
+.resume-item {
+    display: flex; /* Aligne label et valeur */
+    justify-content: space-between; /* Label à gauche, valeur à droite */
+    align-items: flex-start; /* Aligne en haut */
+    padding: 1rem; /* Espacement interne */
+    background: var(--gris-doux); /* Fond gris léger */
+    border-radius: 10px; /* Coins arrondis */
+}
+    
+/* Élément qui prend toute la largeur */
+.resume-item.full-width {
+    flex-direction: column; /* Empile label et valeur */
+    align-items: stretch; /* Étire sur toute la largeur */
+    gap: 0.5rem; /* Espace entre label et valeur */
+}
+    
+/* Label dans le résumé */
+.resume-label {
+    font-weight: 600; /* Texte semi-gras */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+    min-width: 150px; /* Largeur minimale pour alignement */
+}
+    
+/* Valeur dans le résumé */
+.resume-value {
+    color: var(--gris-texte); /* Couleur grise */
+    text-align: right; /* Aligne à droite */
+    flex: 1; /* Prend l'espace disponible */
+}
+    
+/* Valeur pour élément pleine largeur */
+.resume-item.full-width .resume-value {
+    text-align: left; /* Aligne à gauche */
+}
+    
+/* Informations supplémentaires du modal */
+.modal-info {
+    display: flex; /* Disposition flexible */
+    flex-direction: column; /* Empile les informations */
+    gap: 1rem; /* Espace entre les informations */
+}
+    
+/* Note d'information */
+.info-note {
+    display: flex; /* Aligne icône et texte */
+    align-items: center; /* Centre verticalement */
+    gap: 0.5rem; /* Espace entre icône et texte */
+    padding: 1rem; /* Espacement interne */
+    background: #e3f2fd; /* Fond bleu très clair */
+    border-radius: 10px; /* Coins arrondis */
+    color: var(--bleu-accent); /* Texte bleu */
+}
+    
+/* Icône dans les notes */
+.info-note i {
+    font-size: 1.2rem; /* Taille visible */
+}
+    
+/* Pied du modal */
+.modal-footer {
+    display: flex; /* Aligne les boutons */
+    gap: 1rem; /* Espace entre boutons */
+    padding: 1.5rem 2rem; /* Espacement interne */
+    border-top: 1px solid var(--gris-doux); /* Ligne de séparation */
+    justify-content: center; /* Centre les boutons */
+}
+    
+/* ===== RESPONSIVE MOBILE ===== */
+
+/* Tablettes et mobiles (écran ≤ 768px) */
+@media (max-width: 768px) {
+    .section-commande {
+        padding: 5rem 0 2rem; /* Espacement réduit et compensé pour header fixe */
+        margin-top: 60px; /* Compense la hauteur du header fixe */
+        background: var(--blanc-creme); /* Fond uni pour meilleures performances */
+    }
+
+    /* Adaptation du titre principal */
+    .commande-header .titre-principal {
+        font-size: 1.8rem; /* Taille réduite pour mobile */
+    }
+
+    /* Adaptation du sous-titre */
+    .commande-header .sous-titre {
+        font-size: 1rem; /* Taille réduite */
+    }
+
+    /* Adaptation du conteneur du formulaire */
+    .formulaire-commande-container {
+        margin: 0 0.5rem; /* Petites marges latérales */
+        border-radius: 15px; /* Arrondi réduit */
+    }
+
+    /* Adaptation de la section de progression */
+    .commande-progress {
+        padding: 1.5rem 1rem 1rem; /* Espacement réduit */
+    }
+
+    /* Réorganisation des étapes en colonne */
+    .progress-steps {
+        flex-direction: column; /* Empile les étapes */
+        gap: 1rem; /* Espace entre étapes */
+        align-items: flex-start; /* Aligne à gauche */
+    }
+
+    /* Adaptation des étapes individuelles */
+    .progress-step {
+        flex-direction: row; /* Aligne numéro et label côte à côte */
+        gap: 1rem; /* Espace entre numéro et label */
+        width: 100%; /* Prend toute la largeur */
+    }
+
+    /* Adaptation du label d'étape */
+    .step-label {
+        margin-bottom: 0; /* Supprime la marge basse */
+        font-size: 0.9rem; /* Taille réduite */
+    }
+
+    /* Adaptation du contenu du formulaire */
+    .contenu-formulaire {
+        padding: 1.5rem; /* Espacement réduit */
+    }
+
+    /* Adaptation de l'en-tête d'étape */
+    .etape-header {
+        flex-direction: column; /* Empile icône et titre */
+        text-align: center; /* Centre le texte */
+        gap: 0.8rem; /* Espacement réduit */
+    }
+
+    /* Adaptation du titre d'étape */
+    .etape-header h3 {
+        font-size: 1.3rem; /* Taille réduite */
+    }
+
+    /* Adaptation de la grille en une colonne */
+    .form-grid {
+        grid-template-columns: 1fr; /* Une seule colonne */
+        gap: 1rem; /* Espacement réduit */
+    }
+
+    /* Adaptation des groupes de formulaire */
+    .groupe-formulaire {
+        margin-bottom: 1rem; /* Espacement réduit */
+    }
+
+    /* Adaptation des champs de saisie */
+    .input-formulaire, .select-formulaire, .textarea-formulaire {
+        padding: 0.8rem; /* Espacement réduit */
+        font-size: 0.9rem; /* Taille de police réduite */
+    }
+
+    /* Adaptation de la navigation */
+    .navigation-formulaire {
+        padding: 1.2rem; /* Espacement réduit */
+        flex-direction: column; /* Empile les boutons */
+        gap: 0.8rem; /* Espacement réduit */
+    }
+
+    /* Boutons pleine largeur sur mobile */
+    .bouton {
+        width: 100%; /* Prend toute la largeur */
+        justify-content: center; /* Centre le contenu */
+    }
+
+    /* Adaptation du modal pour mobile */
+    .modal-confirmation {
+        padding: 0.5rem; /* Marge réduite */
+    }
+
+    .modal-contenu {
+        margin: 10% auto; /* Marge supérieure augmentée */
+        width: 95%; /* Largeur presque totale */
+        max-height: 85vh; /* Hauteur maximale réduite */
+    }
+
+    /* Adaptation de l'en-tête du modal */
+    .modal-header {
+        padding: 1.5rem; /* Espacement réduit */
+    }
+
+    .modal-header h2 {
+        font-size: 1.5rem; /* Taille réduite */
+    }
+
+    /* Adaptation du corps du modal */
+    .modal-body {
+        padding: 1.2rem; /* Espacement réduit */
+    }
+
+    /* Adaptation des éléments du résumé */
+    .resume-item {
+        flex-direction: column; /* Empile label et valeur */
+        align-items: stretch; /* Étire sur toute la largeur */
+        gap: 0.5rem; /* Espace entre label et valeur */
+        padding: 0.8rem; /* Espacement réduit */
+    }
+
+    /* Adaptation des valeurs */
+    .resume-value {
+        text-align: left; /* Aligne à gauche */
+    }
+
+    /* Adaptation du pied du modal */
+    .modal-footer {
+        flex-direction: column; /* Empile les boutons */
+        padding: 1.2rem; /* Espacement réduit */
+    }
+}
+
+/* Petits mobiles (écran ≤ 480px) */
+@media (max-width: 480px) {
+    .section-commande {
+        padding: 4rem 0 1rem; /* Espacement encore réduit */
+    }
+
+    /* Titre principal très réduit */
+    .commande-header .titre-principal {
+        font-size: 1.5rem;
+    }
+
+    /* Conteneur plus compact */
+    .formulaire-commande-container {
+        margin: 0 0.3rem; /* Marges très réduites */
+        border-radius: 12px; /* Arrondi minimal */
+    }
+
+    /* Contenu très compact */
+    .contenu-formulaire {
+        padding: 1.2rem; /* Espacement minimal */
+    }
+
+    /* Titre d'étape réduit */
+    .etape-header h3 {
+        font-size: 1.2rem;
+    }
+
+    /* Champs plus compacts */
+    .input-formulaire, .select-formulaire, .textarea-formulaire {
+        padding: 0.7rem; /* Espacement minimal */
+    }
+
+    /* Modal presque plein écran */
+    .modal-contenu {
+        margin: 5% auto; /* Marge très réduite */
+        width: 98%; /* Presque toute la largeur */
+    }
+
+    /* En-tête de modal compact */
+    .modal-header {
+        padding: 1.2rem;
+    }
+
+    /* Corps de modal compact */
+    .modal-body {
+        padding: 1rem;
+    }
+}

@@ -1,0 +1,325 @@
+/* 
+produits.css - Styles spécifiques à la page des produits
+Contient tous les styles pour la mise en forme de la page produits.php
+*/
+
+/* Section principale des produits */
+.section-produits {
+    padding: 2rem 0 4rem; /* Espacement vertical généreux */
+}
+    
+/* Titre principal de la page */
+.titre-principal {
+    text-align: center; /* Centre le titre */
+    font-size: 2.5rem; /* Taille importante pour impact */
+    margin-bottom: 1rem; /* Espace sous le titre */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+}
+    
+/* Sous-titre de la page */
+.sous-titre {
+    text-align: center; /* Centre le texte */
+    font-size: 1.2rem; /* Taille légèrement augmentée */
+    margin-bottom: 2rem; /* Espace sous le sous-titre */
+    color: var(--gris-texte); /* Couleur grise pour contraste doux */
+}
+    
+/* Barre de filtres par marque */
+.filtres-marques {
+    display: flex; /* Aligne les boutons côte à côte */
+    justify-content: center; /* Centre les boutons */
+    gap: 0.5rem; /* Petit espace entre les boutons */
+    margin-bottom: 2rem; /* Espace sous les filtres */
+    flex-wrap: wrap; /* Permet le retour à la ligne si nécessaire */
+}
+    
+/* Boutons de filtre */
+.bouton-filtre {
+    padding: 0.5rem 1rem; /* Espacement interne */
+    background-color: var(--gris-doux); /* Fond gris léger */
+    border: none; /* Supprime la bordure par défaut */
+    border-radius: 20px; /* Coins très arrondis pour forme capsule */
+    cursor: pointer; /* Curseur pointer */
+    transition: all 0.3s ease; /* Animation fluide */
+    font-weight: 500; /* Poids moyen */
+    font-size: 0.9rem; /* Taille réduite */
+}
+    
+/* Style du bouton de filtre actif */
+.bouton-filtre.active {
+    background-color: var(--bleu-accent); /* Fond bleu pour actif */
+    color: var(--blanc-creme); /* Texte blanc */
+}
+    
+/* Effet de survol sur les boutons de filtre inactifs */
+.bouton-filtre:hover:not(.active) {
+    background-color: var(--orange-vif); /* Fond orange au survol */
+    color: var(--blanc-creme); /* Texte blanc */
+}
+    
+/* Grille responsive des produits */
+.grille-produits {
+    display: grid; /* Utilise CSS Grid pour disposition précise */
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    /* Crée des colonnes qui s'adaptent avec minimum 320px */
+    gap: 2rem; /* Espace entre les produits */
+}
+    
+/* Cartes individuelles de produits */
+.carte-produit {
+    background-color: var(--blanc-creme); /* Fond blanc */
+    border-radius: 15px; /* Coins arrondis */
+    overflow: hidden; /* Cache les débordements */
+    box-shadow: var(--ombre-legere); /* Ombre subtile */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animation fluide */
+    border: 1px solid var(--gris-doux); /* Bordure très subtile */
+}
+    
+/* Effet de levée au survol des cartes */
+.carte-produit:hover {
+    transform: translateY(-5px); /* Lève légèrement la carte */
+    box-shadow: var(--ombre-portee); /* Ombre plus prononcée */
+}
+    
+/* Conteneur d'image du produit */
+.image-produit {
+    position: relative; /* Pour le positionnement de l'overlay */
+    height: 200px; /* Hauteur fixe */
+    overflow: hidden; /* Cache les débordements */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    /* Dégradé de fond au cas où l'image ne charge pas */
+}
+    
+/* Image réelle du produit */
+.image-produit-reel {
+    width: 100%; /* Prend toute la largeur */
+    height: 100%; /* Prend toute la hauteur */
+    object-fit: contain; /* Conserve les proportions sans rognage */
+    transition: transform 0.3s ease; /* Animation de zoom */
+}
+    
+/* Effet de zoom au survol de l'image */
+.carte-produit:hover .image-produit-reel {
+    transform: scale(1.05); /* Légère augmentation */
+}
+    
+/* Overlay sur l'image pour le badge de marque */
+.overlay-image {
+    position: absolute; /* Se positionne sur l'image */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.7) 100%);
+    /* Dégradé transparent à sombre en bas */
+    display: flex; /* Pour aligner le badge */
+    align-items: flex-end; /* Aligne le badge en bas */
+    padding: 1rem; /* Espacement interne */
+}
+    
+/* Badge de marque avec couleurs spécifiques */
+.marque-produit {
+    display: inline-block; /* Se comporte comme un bloc en ligne */
+    padding: 0.25rem 0.75rem; /* Petit espacement interne */
+    border-radius: 15px; /* Coins arrondis */
+    font-size: 0.8rem; /* Taille réduite */
+    font-weight: 600; /* Texte semi-gras */
+    color: white; /* Texte blanc */
+    background: rgba(0,0,0,0.7); /* Fond noir semi-transparent par défaut */
+}
+    
+/* Couleurs spécifiques pour chaque marque */
+.marque-produit.hp { background-color: #0096D6; } /* Bleu HP */
+.marque-produit.lenovo { background-color: #E2231A; } /* Rouge Lenovo */
+.marque-produit.dell { background-color: #007DB8; } /* Bleu Dell */
+.marque-produit.msi { background-color: #FF0000; } /* Rouge MSI */
+.marque-produit.acer { background-color: #83B81A; } /* Vert Acer */
+.marque-produit.toshiba { background-color: #FF0000; } /* Rouge Toshiba */
+.marque-produit.apple { background-color: #000000; } /* Noir Apple */
+    
+/* Section des détails du produit */
+.details-produit {
+    padding: 1.5rem; /* Espacement interne */
+}
+    
+/* Nom du produit */
+.nom-produit {
+    font-size: 1.3rem; /* Taille importante */
+    margin-bottom: 0.5rem; /* Petit espace sous le nom */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+}
+    
+/* Description du produit */
+.description-produit {
+    margin-bottom: 1rem; /* Espace sous la description */
+    line-height: 1.5; /* Bon espacement entre les lignes */
+    color: var(--gris-texte); /* Couleur grise */
+    min-height: 60px; /* Hauteur fixe pour uniformiser l'affichage */
+}
+    
+/* Conteneur des caractéristiques */
+.caracteristiques {
+    display: flex; /* Aligne les caractéristiques */
+    flex-wrap: wrap; /* Permet le retour à la ligne */
+    gap: 0.5rem; /* Petit espace entre les caractéristiques */
+    margin-bottom: 1.5rem; /* Espace sous les caractéristiques */
+    min-height: 80px; /* Hauteur fixe pour uniformiser */
+}
+    
+/* Items individuels de caractéristiques */
+.carac-item {
+    background-color: var(--gris-doux); /* Fond gris léger */
+    padding: 0.25rem 0.5rem; /* Petit espacement interne */
+    border-radius: 8px; /* Coins arrondis */
+    font-size: 0.8rem; /* Taille réduite */
+    color: var(--bleu-marine); /* Couleur bleu marine */
+}
+    
+/* Prix du produit */
+.prix-produit {
+    font-size: 1.5rem; /* Taille importante */
+    font-weight: 700; /* Texte en gras */
+    color: var(--vert-emeraude); /* Couleur verte pour le prix */
+    margin-bottom: 1rem; /* Espace sous le prix */
+    text-align: center; /* Centre le prix */
+}
+    
+/* ===== RESPONSIVE MOBILE ===== */
+
+/* Tablettes et mobiles (écran ≤ 768px) */
+@media (max-width: 768px) {
+    .section-produits {
+        padding: 5rem 0 2rem; /* Espacement compensé pour header fixe */
+        margin-top: 60px; /* Compense la hauteur du header fixe */
+    }
+
+    /* Adaptation du titre principal */
+    .titre-principal {
+        font-size: 1.8rem; /* Taille réduite */
+        margin-bottom: 0.8rem; /* Espacement réduit */
+    }
+
+    /* Adaptation du sous-titre */
+    .sous-titre {
+        font-size: 1rem; /* Taille réduite */
+        margin-bottom: 1.5rem; /* Espacement réduit */
+    }
+
+    /* Adaptation des filtres pour mobile */
+    .filtres-marques {
+        justify-content: flex-start; /* Aligne à gauche */
+        overflow-x: auto; /* Permet le défilement horizontal */
+        padding-bottom: 1rem; /* Espace pour la barre de défilement */
+        margin-bottom: 1.5rem; /* Espacement réduit */
+        gap: 0.4rem; /* Espacement réduit */
+        -webkit-overflow-scrolling: touch; /* Défilement fluide sur iOS */
+    }
+
+    /* Adaptation des boutons de filtre */
+    .bouton-filtre {
+        padding: 0.6rem 1rem; /* Espacement réduit */
+        font-size: 0.8rem; /* Taille réduite */
+        white-space: nowrap; /* Empêche le retour à la ligne */
+        flex-shrink: 0; /* Empêche la réduction */
+    }
+
+    /* Adaptation de la grille en une colonne */
+    .grille-produits {
+        grid-template-columns: 1fr; /* Une seule colonne */
+        gap: 1.5rem; /* Espacement réduit */
+        padding: 0 0.5rem; /* Petit espacement latéral */
+    }
+
+    /* Adaptation des cartes produits */
+    .carte-produit {
+        margin: 0 0.2rem; /* Très petites marges latérales */
+        border-radius: 12px; /* Arrondi réduit */
+    }
+
+    /* Adaptation de la hauteur d'image */
+    .image-produit {
+        height: 180px; /* Hauteur réduite */
+    }
+
+    /* Adaptation des détails */
+    .details-produit {
+        padding: 1.2rem; /* Espacement réduit */
+    }
+
+    /* Adaptation du nom */
+    .nom-produit {
+        font-size: 1.1rem; /* Taille réduite */
+    }
+
+    /* Adaptation de la description */
+    .description-produit {
+        font-size: 0.9rem; /* Taille réduite */
+        min-height: 50px; /* Hauteur réduite */
+    }
+
+    /* Adaptation des caractéristiques */
+    .caracteristiques {
+        min-height: 60px; /* Hauteur réduite */
+        gap: 0.3rem; /* Espacement réduit */
+    }
+
+    /* Adaptation des items de caractéristiques */
+    .carac-item {
+        font-size: 0.75rem; /* Taille réduite */
+        padding: 0.2rem 0.4rem; /* Espacement réduit */
+    }
+
+    /* Adaptation du prix */
+    .prix-produit {
+        font-size: 1.3rem; /* Taille réduite */
+    }
+
+    /* Boutons pleine largeur sur mobile */
+    .bouton-primaire {
+        width: 100%; /* Prend toute la largeur */
+        justify-content: center; /* Centre le contenu */
+    }
+}
+
+/* Petits mobiles (écran ≤ 480px) */
+@media (max-width: 480px) {
+    .section-produits {
+        padding: 4rem 0 1.5rem; /* Espacement minimal */
+    }
+
+    /* Titre très réduit */
+    .titre-principal {
+        font-size: 1.5rem;
+    }
+
+    /* Sous-titre très réduit */
+    .sous-titre {
+        font-size: 0.9rem;
+    }
+
+    /* Boutons de filtre plus compacts */
+    .bouton-filtre {
+        padding: 0.5rem 0.8rem; /* Espacement minimal */
+        font-size: 0.75rem; /* Taille minimale */
+    }
+
+    /* Image plus petite */
+    .image-produit {
+        height: 160px;
+    }
+
+    /* Détails plus compacts */
+    .details-produit {
+        padding: 1rem;
+    }
+
+    /* Nom réduit */
+    .nom-produit {
+        font-size: 1rem;
+    }
+
+    /* Prix réduit */
+    .prix-produit {
+        font-size: 1.2rem;
+    }
+}
