@@ -258,7 +258,6 @@ $produit_selectionne = isset($_GET['produit']) ? htmlspecialchars($_GET['produit
                             
                             <!-- Information importante sur les frais de livraison -->
                             <div class="info-important">
-                                <div class="info-icon">💡</div>
                                 <div class="info-content">
                                     <h4>Information importante</h4>
                                     <p>Les frais de livraison seront calcules en fonction de votre localisation et confirmes lors de notre prise de contact.</p>

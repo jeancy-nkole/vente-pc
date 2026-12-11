@@ -26,7 +26,7 @@ session_start();
                         <div class="cadre-decoration"></div>
                     </div>
                     <div class="proprietaire-info">
-                        <h3>Jeancy Nkolé, Le Fondateur</h3>
+                        <h3>Jeancy Matalatala Nkolé, Le Fondateur</h3>
                     </div>
                 </div>
             </div>
