@@ -2,11 +2,6 @@
 // ConfigConnex.php - Configuration de la connexion à la base de données N'koléMJ-PC
 // Ce fichier établit la connexion à la base de données et crée les tables si elles n'existent pas
 
-// Définition des paramètres de connexion à la base de données MySQL
-// $host = 'sql305.infinityfree.com';        // Serveur de base de données (local dans ce cas)
-// $dbname = 'if0_40229548_nkolemj_pc_bd';   // Nom de la base de données
-// $username = 'if0_40229548';         // Nom d'utilisateur MySQL (par défaut: root)
-// $password = 'z9igoiLVFH';             // Mot de passe MySQL (vide par défaut sur WAMP/MAMP)
 
 
 $host = 'localhost';        // Serveur de base de données (local dans ce cas)
